@@ -524,6 +524,10 @@ export class ApiService {
     return this.http.post(this.urlAPI + `Rest_api/saveTecnico`, payload);
   }
 
+  updateTecnico(payload: any) {
+    return this.http.post(this.urlAPI + `Rest_api/updateTecnico`, payload);
+  }
+
   deletedireccion(idDireccion: number,IdEquipo: any) {
     return this.http.post(this.urlAPI + `Rest_api/deletedireccion`, { idDireccion,IdEquipo });
   }

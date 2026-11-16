@@ -483,7 +483,7 @@ export class EquiposComponent implements OnInit {
     }
 
     copiarCredencialIndividual(u: any) {
-      const texto = `usuario: ${u.usuario ?? ''}\npass: ${u.password ?? ''}`;
+      const texto = `equipo: ${this.nombreEquipoModal}\nusuario: ${u.usuario ?? ''}\npass: ${u.password ?? ''}`;
       navigator.clipboard.writeText(texto).then(() => {
         Swal.fire({ toast: true, icon: 'success', title: 'Copiado',
           text: u.usuario, position: 'top-end', showConfirmButton: false,

@@ -134,7 +134,7 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
           <div class="rounded-xl p-4 flex flex-col gap-1 bg-emerald-600 text-white shadow">
             <span class="text-[10px] font-black uppercase tracking-widest opacity-80">Equipos</span>
-            <span class="text-3xl font-black leading-none">{{ equiposTorneo.length }}</span>
+            <span class="text-3xl font-black leading-none">{{ equiposParticipantes.length }}</span>
             <span class="text-[10px] opacity-70">inscritos</span>
           </div>
           <div class="rounded-xl p-4 flex flex-col gap-1 bg-emerald-700 text-white shadow">
@@ -421,7 +421,7 @@
                     <div class="mt-5 flex items-center gap-3 flex-wrap">
                       <div class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white rounded-2xl">
                         <i class="bi bi-people-fill text-emerald-400"></i>
-                        <span class="text-sm font-black">{{ equiposTorneo.length }}</span>
+                        <span class="text-sm font-black">{{ equiposParticipantes.length }}</span>
                         <span class="text-[10px] font-bold text-zinc-400 uppercase tracking-wide">equipos inscritos</span>
                       </div>
                       <div class="inline-flex items-center gap-2 px-4 py-2 bg-zinc-900 text-white rounded-2xl">
@@ -534,11 +534,11 @@
                   <i class="bi bi-people-fill text-sky-600 text-lg"></i>
                   <span class="text-sm font-black text-zinc-900 uppercase tracking-wider">Equipos Participantes</span>
                   <span class="ml-auto inline-flex items-center gap-1 px-3 py-1 bg-sky-100 text-sky-700 rounded-full text-[10px] font-black">
-                    {{ equiposTorneo.length }} equipos
+                    {{ equiposParticipantes.length }} equipos
                   </span>
                 </div>
                 <div class="p-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-                  <div *ngFor="let eq of equiposTorneo; let ei = index"
+                  <div *ngFor="let eq of equiposParticipantes; let ei = index"
                     class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl border border-zinc-100 bg-zinc-50 hover:bg-zinc-100 transition-colors">
                     <span class="w-6 h-6 rounded-lg bg-sky-100 text-sky-700 text-[10px] font-black flex items-center justify-center flex-shrink-0">
                       {{ ei + 1 }}
@@ -603,6 +603,74 @@
             </div>
           </div>
 
+          <!-- Panel Artículo 6 – Criterios de desempate -->
+          <details class="bg-white border border-emerald-200 rounded-2xl shadow-sm overflow-hidden">
+            <summary class="flex items-center justify-between gap-3 px-5 py-3 cursor-pointer select-none hover:bg-emerald-50 transition-colors">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📋</span>
+                <div>
+                  <span class="text-sm font-black text-gray-800 uppercase tracking-wide">Criterios de Desempate</span>
+                  <span class="ml-2 text-[10px] font-bold text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full">Vigente desde 12 Nov 2026</span>
+                </div>
+              </div>
+              <i class="fa fa-chevron-down text-gray-400 text-xs transition-transform"></i>
+            </summary>
+            <div class="px-5 pb-5 pt-2 text-sm text-gray-700 space-y-4">
+
+              <!-- Puntuación partidos -->
+              <div class="flex gap-4 flex-wrap">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-100 text-emerald-800 rounded-lg font-bold text-xs">🏆 Victoria — 3 pts</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-yellow-100 text-yellow-800 rounded-lg font-bold text-xs">🤝 Empate — 1 pt</span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-red-100 text-red-800 rounded-lg font-bold text-xs">❌ Derrota — 0 pts</span>
+              </div>
+
+              <!-- Criterios generales -->
+              <div>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Criterios (todos los partidos del grupo)</p>
+                <ol class="space-y-1 list-none">
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center">1</span><span>Mayor cantidad de <strong>puntos</strong> acumulados.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center">2</span><span>Mejor <strong>diferencia de goles</strong>.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center">3</span><span>Mayor número de <strong>goles marcados</strong>.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-emerald-600 text-white text-[10px] font-black flex items-center justify-center">4</span><span><strong>Pacto de Honor (Fair Play)</strong> — menor puntaje de penalización.</span></li>
+                </ol>
+              </div>
+
+              <!-- Fair Play tabla -->
+              <div class="rounded-xl overflow-hidden border border-yellow-200">
+                <div class="bg-yellow-400 px-3 py-1.5">
+                  <p class="text-[11px] font-black text-yellow-900 uppercase tracking-widest m-0">Escala Fair Play (menos puntos = mejor)</p>
+                </div>
+                <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                  <tbody>
+                    <tr class="border-b border-gray-100"><td class="px-3 py-1.5 text-gray-500 font-bold w-16">5 pts</td><td class="px-3 py-1.5">Tarjeta amarilla a jugador/a</td></tr>
+                    <tr class="border-b border-gray-100 bg-gray-50"><td class="px-3 py-1.5 text-gray-500 font-bold">10 pts</td><td class="px-3 py-1.5">Tarjeta amarilla — cuerpo técnico</td></tr>
+                    <tr class="border-b border-gray-100"><td class="px-3 py-1.5 text-gray-500 font-bold">10 pts</td><td class="px-3 py-1.5">Expulsión de jugador/a</td></tr>
+                    <tr class="border-b border-gray-100 bg-gray-50"><td class="px-3 py-1.5 text-gray-500 font-bold">20 pts</td><td class="px-3 py-1.5">Expulsión — cuerpo técnico</td></tr>
+                    <tr class="border-b border-gray-100"><td class="px-3 py-1.5 text-gray-500 font-bold">30 pts</td><td class="px-3 py-1.5">Amonestación formal a la barra</td></tr>
+                    <tr class="border-b border-gray-100 bg-gray-50"><td class="px-3 py-1.5 text-gray-500 font-bold">50 pts</td><td class="px-3 py-1.5">Conducta antideportiva o invasión de campo</td></tr>
+                    <tr class="border-b border-gray-100"><td class="px-3 py-1.5 text-gray-500 font-bold">50 pts</td><td class="px-3 py-1.5">Faltas graves / desacato de acudientes</td></tr>
+                    <tr class="bg-red-50"><td class="px-3 py-1.5 text-red-600 font-black">70 pts</td><td class="px-3 py-1.5 font-bold text-red-700">Expulsión por agresión verbal o física a árbitros / comité / autoridades</td></tr>
+                  </tbody>
+                </table>
+                </div>
+              </div>
+
+              <!-- Cara a cara -->
+              <div>
+                <p class="text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2">Si persiste el empate → Cara a cara (solo partidos entre los equipos empatados)</p>
+                <ol class="space-y-1 list-none">
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-sky-600 text-white text-[10px] font-black flex items-center justify-center">d</span><span>Mayor <strong>puntos</strong> en enfrentamientos directos.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-sky-600 text-white text-[10px] font-black flex items-center justify-center">e</span><span>Mejor <strong>diferencia de goles</strong> entre ellos.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-sky-600 text-white text-[10px] font-black flex items-center justify-center">f</span><span>Mayor número de <strong>goles marcados</strong> entre ellos.</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-sky-600 text-white text-[10px] font-black flex items-center justify-center">g</span><span>Menor diferencia de <strong>tarjetas</strong> entre ellos (roja = 2 amarillas).</span></li>
+                  <li class="flex items-start gap-2"><span class="w-5 h-5 flex-shrink-0 rounded-full bg-gray-500 text-white text-[10px] font-black flex items-center justify-center">h</span><span><strong>Sorteo oficial</strong> ante delegados si persiste igualdad absoluta.</span></li>
+                </ol>
+              </div>
+
+            </div>
+          </details>
+
           <!-- Vista Desktop (tabla) -->
           <div class="hidden lg:block">
             <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -652,8 +720,11 @@
                               class="text-red-600 hover:text-red-700 font-bold text-xs">✕</button>
                           </td>
                           <td class="p-2">
-                            <img  (click)="verImagen(equipo.img1)" [src]="pathIm + equipo.img1"
-                              class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 mx-auto">
+                            <div class="flex items-center gap-2">
+                              <img (click)="verImagen(equipo.img1)" [src]="pathIm + equipo.img1"
+                                class="w-10 h-10 rounded-full object-cover border-2 border-gray-300 flex-shrink-0">
+                              <span class="text-gray-900 font-bold text-xs truncate max-w-[100px]">{{ equipo.nombre }}</span>
+                            </div>
                           </td>
                           <td class="font-bold text-emerald-600 text-base">{{ equipo.pts }}</td>
                           <td class="text-gray-700 font-medium">{{ equipo.pj }}</td>
@@ -3697,8 +3768,9 @@
 
                     <!-- Fecha / Cancha -->
                     <div class="it-cal-meta">
-                      <span>{{ partido.fecha && partido.hora ? partido.fecha + ' / ' + partido.hora : '-' }}</span>
-                      <span>{{ getNombreCancha(partido.cancha) || '-' }}</span>
+                      <span class="it-cal-fecha">{{ partido.fecha || '-' }}</span>
+                      <span class="it-cal-hora">{{ partido.hora ? (partido.hora | slice:0:5) : '-' }}</span>
+                      <span class="it-cal-cancha">{{ getNombreCancha(partido.cancha) || '-' }}</span>
                     </div>
 
                     <!-- Estado -->
@@ -3866,22 +3938,23 @@
           (click)="cerrarModalResultado()">
 
           <div
-            class="relative w-full h-full sm:h-auto sm:max-w-4xl sm:max-h-[90vh] bg-white sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden mt-16 sm:mt-0"
+            class="relative w-full h-full sm:h-auto sm:max-h-[90vh] bg-white sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden mt-16 sm:mt-0" style="max-width: min(90vw, 1200px);"
             (click)="$event.stopPropagation()">
 
             <!-- Header fijo -->
-            <div class="flex items-center justify-between p-4 bg-gray-100 border-b border-gray-200">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-emerald-950"
+              style="background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #065f46 100%);">
               <div class="flex items-center gap-3">
-                <div class="w-2 h-8 bg-emerald-500 rounded-full"></div>
+                <div class="w-1.5 h-9 bg-emerald-400 rounded-full shadow-[0_0_12px_rgba(52,211,153,0.6)]"></div>
                 <div>
-                  <h1 class="text-xl font-black uppercase italic tracking-tighter text-gray-900">
+                  <h1 class="text-xl font-black uppercase italic tracking-tighter text-white m-0">
                     Gestión de Resultados
                   </h1>
-                  <p class="text-[10px] text-gray-600 uppercase tracking-wider mt-0.5">Panel de control oficial</p>
+                  <p class="text-[10px] text-emerald-300 uppercase tracking-[0.2em] mt-0.5 m-0">Panel de control oficial</p>
                 </div>
               </div>
               <button type="button"
-                class="w-10 h-10 flex items-center justify-center rounded-xl bg-red-500 text-white hover:bg-red-600 transition-all shadow-lg"
+                class="w-10 h-10 flex items-center justify-center rounded-xl bg-red-500/80 text-white hover:bg-red-500 transition-all shadow-lg border border-red-400/30"
                 (click)="cerrarModalResultado()">
                 <i class="fa fa-times text-lg"></i>
               </button>
@@ -3890,272 +3963,276 @@
             <!-- Cuerpo con scroll -->
             <div class="flex-1 overflow-y-auto p-4 pb-24" *ngIf="partidoSeleccionadoResultado">
 
-              <!-- Modo de captura -->
-              <div class="flex flex-col items-center mb-6">
-                <span class="text-[10px] font-black text-gray-700 uppercase tracking-[0.4em] mb-3">Modo de
-                  Captura</span>
-                <label class="switch scale-100">
-                  <input type="checkbox" [(ngModel)]="estadoSwitch"
-                    (change)="cambiarEstadoW(partidoSeleccionadoResultado)">
-                  <span class="slider">
-                    <span class="off-text font-black">W</span>
-                    <span class="on-text font-black">N</span>
-                  </span>
-                </label>
-              </div>
-
-              <!-- Equipos y goles -->
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-                <!-- Equipo 1 -->
-                <div class="bg-gray-50 rounded-xl border-2 border-gray-300 p-4 flex flex-col items-center">
-                  <div class="text-sm font-black uppercase italic text-emerald-700 mb-2 text-center break-words w-full">
-                    {{ partidoSeleccionadoResultado.name_eq_1 }}
-                  </div>
-                  <img (click)="verImagen(partidoSeleccionadoResultado.foto_eq1)" [src]="pathIm + partidoSeleccionadoResultado.foto_eq1"
-                    class="w-16 h-16 object-contain rounded-lg bg-white p-1 mb-2 shadow-sm border border-gray-300">
-                  <div *ngIf="estadoSwitch" class="w-full text-center">
-                    <span class="text-xs font-bold text-gray-700 uppercase mb-1 block">Goles</span>
-                    <input type="number" [(ngModel)]="resultadoEq1"
-                      (ngModelChange)="generarSelectsAnotadores(1, partidoSeleccionadoResultado.fk_equipo1, partidoSeleccionadoResultado.fk_categoria_eq_1)"
-                      class="w-14 h-10 mx-auto bg-white border-2 border-gray-400 rounded-lg text-center text-lg font-black text-gray-900 focus:border-emerald-500 outline-none">
-                  </div>
+              <!-- Modo de captura + Penaltis en fila -->
+              <div class="flex flex-wrap items-center justify-between mb-5 py-3 px-3 rounded-xl bg-gray-50 border border-gray-200 gap-2">
+                <div class="flex flex-col items-center gap-1 flex-shrink-0">
+                  <span class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em]">Modo</span>
+                  <label class="switch scale-90">
+                    <input type="checkbox" [(ngModel)]="estadoSwitch"
+                      (change)="cambiarEstadoW(partidoSeleccionadoResultado)">
+                    <span class="slider">
+                      <span class="off-text font-black">W</span>
+                      <span class="on-text font-black">N</span>
+                    </span>
+                  </label>
                 </div>
-
-                <!-- Equipo 2 -->
-                <div class="bg-gray-50 rounded-xl border-2 border-gray-300 p-4 flex flex-col items-center">
-                  <div class="text-sm font-black uppercase italic text-blue-700 mb-2 text-center break-words w-full">
-                    {{ partidoSeleccionadoResultado.name_eq_2 }}
-                  </div>
-                  <img (click)="verImagen(partidoSeleccionadoResultado.foto_eq2)" [src]="pathIm + partidoSeleccionadoResultado.foto_eq2"
-                    class="w-16 h-16 object-contain rounded-lg bg-white p-1 mb-2 shadow-sm border border-gray-300">
-                  <div *ngIf="estadoSwitch" class="w-full text-center">
-                    <span class="text-xs font-bold text-gray-700 uppercase mb-1 block">Goles</span>
-                    <input type="number" [(ngModel)]="resultadoEq2"
-                      (ngModelChange)="generarSelectsAnotadores(2, partidoSeleccionadoResultado.fk_equipo2, partidoSeleccionadoResultado.fk_categoria_eq_2)"
-                      class="w-14 h-10 mx-auto bg-white border-2 border-gray-400 rounded-lg text-center text-lg font-black text-gray-900 focus:border-blue-500 outline-none">
-                  </div>
+                <div class="flex items-center gap-2 flex-1 justify-center min-w-0">
+                  <span class="text-xs font-black text-emerald-700 uppercase truncate">{{ partidoSeleccionadoResultado.name_eq_1 }}</span>
+                  <span class="text-gray-400 font-black flex-shrink-0">VS</span>
+                  <span class="text-xs font-black text-blue-700 uppercase truncate">{{ partidoSeleccionadoResultado.name_eq_2 }}</span>
                 </div>
-              </div>
-
-              <!-- Secciones solo en modo normal -->
-              <div *ngIf="estadoSwitch" class="space-y-6">
-                <!-- Anotadores con nombre de equipo -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-300">
-                    <h6 class="text-xs font-black uppercase text-center mb-3 text-emerald-700 tracking-widest">
-                      Anotadores {{ partidoSeleccionadoResultado.name_eq_1 }}
-                    </h6>
-                    <div *ngFor="let s of anotadoresEq1; let i = index; trackBy: trackByIndex" class="mb-2">
-                      <ng-select
-                        [items]="jugadoresEq1"
-                        bindLabel="nombre"
-                        [ngModel]="getAnotador(1, i)"
-                        (change)="setAnotador(1, i, $event)"
-                        [placeholder]="'⚽ Gol ' + (i+1) + ' - Buscar jugador'"
-                        notFoundText="No encontrado"
-                        class="ng-select-sm">
-                        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
-                          <div class="flex items-center justify-between gap-2 w-full rounded px-1"
-                               [style.background-color]="item.sancionR === 1 ? '#fef2f2' : 'transparent'">
-                            <span [style.color]="item.sancionR === 1 ? '#dc2626' : 'inherit'"
-                                  [style.text-decoration]="item.sancionR === 1 ? 'line-through' : 'none'"
-                                  class="flex-1 font-medium">{{ item.nombre }}</span>
-                            <span *ngIf="item.sancionR === 1"
-                                  class="text-[10px] font-black text-white bg-red-600 rounded px-1.5 py-0.5 flex-shrink-0 leading-none">
-                              🟥 ROJA ACTIVA
-                            </span>
-                          </div>
-                        </ng-template>
-                      </ng-select>
-                    </div>
-                  </div>
-                  <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-300">
-                    <h6 class="text-xs font-black uppercase text-center mb-3 text-blue-700 tracking-widest">
-                      Anotadores {{ partidoSeleccionadoResultado.name_eq_2 }}
-                    </h6>
-                    <div *ngFor="let s of anotadoresEq2; let i = index; trackBy: trackByIndex" class="mb-2">
-                      <ng-select
-                        [items]="jugadoresEq2"
-                        bindLabel="nombre"
-                        [ngModel]="getAnotador(2, i)"
-                        (change)="setAnotador(2, i, $event)"
-                        [placeholder]="'⚽ Gol ' + (i+1) + ' - Buscar jugador'"
-                        notFoundText="No encontrado"
-                        class="ng-select-sm">
-                        <ng-template ng-option-tmp let-item="item" let-item$="item$" let-index="index">
-                          <div class="flex items-center justify-between gap-2 w-full rounded px-1"
-                               [style.background-color]="item.sancionR === 1 ? '#fef2f2' : 'transparent'">
-                            <span [style.color]="item.sancionR === 1 ? '#dc2626' : 'inherit'"
-                                  [style.text-decoration]="item.sancionR === 1 ? 'line-through' : 'none'"
-                                  class="flex-1 font-medium">{{ item.nombre }}</span>
-                            <span *ngIf="item.sancionR === 1"
-                                  class="text-[10px] font-black text-white bg-red-600 rounded px-1.5 py-0.5 flex-shrink-0 leading-none">
-                              🟥 ROJA ACTIVA
-                            </span>
-                          </div>
-                        </ng-template>
-                      </ng-select>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Control disciplinario con nombre de equipo -->
-                <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-300">
-                  <h6 class="text-xs font-black uppercase text-rose-600 text-center mb-4 tracking-widest">
-                    Control Disciplinario
-                  </h6>
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Equipo 1 -->
-                    <div class="space-y-4">
-                      <div class="bg-white p-3 rounded-lg border-2 border-yellow-400">
-                        <label class="text-xs font-black text-yellow-700 uppercase block mb-2">
-                          Amarillas {{ partidoSeleccionadoResultado.name_eq_1 }}
-                        </label>
-                        <input type="number"
-                          class="w-full mb-3 bg-gray-100 border-2 border-gray-400 rounded-lg text-center p-1.5 font-bold text-gray-900"
-                          [(ngModel)]="cantidadAmarillasEq1" (change)="generarTarjetas('eq1', 'amarilla')">
-                        <div *ngFor="let t of tarjetasAmarillasEq1; let i = index" class="mb-2">
-                          <ng-select
-                            [items]="jugadoresEq1"
-                            bindLabel="nombre"
-                            [ngModel]="getTarjeta('amarillaEq1', i)"
-                            (change)="setTarjeta('amarillaEq1', i, $event)"
-                            placeholder="🟨 Buscar jugador"
-                            notFoundText="No encontrado"
-                            class="ng-select-sm">
-                          </ng-select>
-                        </div>
-                      </div>
-                      <div class="bg-white p-3 rounded-lg border-2 border-red-400">
-                        <label class="text-xs font-black text-red-700 uppercase block mb-2">
-                          Rojas {{ partidoSeleccionadoResultado.name_eq_1 }}
-                        </label>
-                        <input type="number"
-                          class="w-full mb-3 bg-gray-100 border-2 border-gray-400 rounded-lg text-center p-1.5 font-bold text-gray-900"
-                          [(ngModel)]="cantidadRojasEq1" (change)="generarTarjetas('eq1', 'roja')">
-                        <div *ngFor="let t of tarjetasRojasEq1; let i = index" class="mb-2">
-                          <ng-select
-                            [items]="jugadoresEq1"
-                            bindLabel="nombre"
-                            [ngModel]="getTarjeta('rojaEq1', i)"
-                            (change)="setTarjeta('rojaEq1', i, $event)"
-                            placeholder="🟥 Buscar jugador"
-                            notFoundText="No encontrado"
-                            class="ng-select-sm">
-                          </ng-select>
-                        </div>
-                      </div>
-                    </div>
-                    <!-- Equipo 2 -->
-                    <div class="space-y-4">
-                      <div class="bg-white p-3 rounded-lg border-2 border-yellow-400">
-                        <label class="text-xs font-black text-yellow-700 uppercase block mb-2">
-                          Amarillas {{ partidoSeleccionadoResultado.name_eq_2 }}
-                        </label>
-                        <input type="number"
-                          class="w-full mb-3 bg-gray-100 border-2 border-gray-400 rounded-lg text-center p-1.5 font-bold text-gray-900"
-                          [(ngModel)]="cantidadAmarillasEq2" (change)="generarTarjetas('eq2', 'amarilla')">
-                        <div *ngFor="let t of tarjetasAmarillasEq2; let i = index" class="mb-2">
-                          <ng-select
-                            [items]="jugadoresEq2"
-                            bindLabel="nombre"
-                            bindValue="id"
-                            [(ngModel)]="tarjetasAmarillasEq2[i]"
-                            placeholder="🟨 Buscar jugador"
-                            notFoundText="No encontrado"
-                            class="ng-select-sm">
-                          </ng-select>
-                        </div>
-                      </div>
-                      <div class="bg-white p-3 rounded-lg border-2 border-red-400">
-                        <label class="text-xs font-black text-red-700 uppercase block mb-2">
-                          Rojas {{ partidoSeleccionadoResultado.name_eq_2 }}
-                        </label>
-                        <input type="number"
-                          class="w-full mb-3 bg-gray-100 border-2 border-gray-400 rounded-lg text-center p-1.5 font-bold text-gray-900"
-                          [(ngModel)]="cantidadRojasEq2" (change)="generarTarjetas('eq2', 'roja')">
-                        <div *ngFor="let t of tarjetasRojasEq2; let i = index" class="mb-2">
-                          <ng-select
-                            [items]="jugadoresEq2"
-                            bindLabel="nombre"
-                            [ngModel]="getTarjeta('rojaEq2', i)"
-                            (change)="setTarjeta('rojaEq2', i, $event)"
-                            placeholder="🟥 Buscar jugador"
-                            notFoundText="No encontrado"
-                            class="ng-select-sm">
-                          </ng-select>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Puntos limpios y penaltis -->
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div class="md:col-span-2 bg-gray-50 p-4 rounded-xl border-2 border-gray-300">
-                    <span class="text-xs font-black text-gray-700 uppercase block mb-3 text-center">Puntos Juego
-                      Limpio</span>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                      <select class="flex-1 bg-white text-sm text-gray-900 p-2 rounded-lg border-2 border-gray-400"
-                        [(ngModel)]="JuegoLimpioEq1">
-                        <option [value]="0" class="text-gray-700">Puntos Eq1</option>
-                        <option value="100" class="text-gray-900">100 - Comportamiento</option>
-                        <option value="200" class="text-gray-900">200 - Vocabulario</option>
-                        <option value="300" class="text-gray-900">300 - Incumplimiento</option>
-                      </select>
-                      <select class="flex-1 bg-white text-sm text-gray-900 p-2 rounded-lg border-2 border-gray-400"
-                        [(ngModel)]="JuegoLimpioEq2">
-                        <option [value]="0" class="text-gray-700">Puntos Eq2</option>
-                        <option value="100" class="text-gray-900">100 - Comportamiento</option>
-                        <option value="200" class="text-gray-900">200 - Vocabulario</option>
-                        <option value="300" class="text-gray-900">300 - Incumplimiento</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div class="bg-gray-50 p-4 rounded-xl border-2 border-gray-300 flex flex-col justify-center">
-                    <span class="text-xs font-black text-rose-600 uppercase block mb-2 text-center">¿Penaltis?</span>
-                    <select
-                      class="w-full bg-white text-sm text-gray-900 p-2 rounded-lg border-2 border-gray-400 font-bold"
-                      [(ngModel)]="Ampliacion">
-                      <option value="N" class="text-gray-700">❌ NO</option>
-                      <option value="S" class="text-gray-900">✅ SÍ</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Penaltis -->
-                <div *ngIf="Ampliacion == 'S'" class="bg-cyan-50 border-2 border-cyan-300 p-4 rounded-xl text-center">
-                  <span class="text-xs font-black text-cyan-700 uppercase block mb-3">Marcador Penaltis</span>
-                  <div class="flex justify-center items-center gap-4">
-                    <input type="number" [(ngModel)]="penaltisEq1"
-                      class="w-14 h-12 bg-white border-2 border-cyan-400 rounded-lg text-center text-lg font-black text-gray-900">
-                    <span class="text-cyan-600 text-xl font-black italic">VS</span>
-                    <input type="number" [(ngModel)]="penaltisEq2"
-                      class="w-14 h-12 bg-white border-2 border-cyan-400 rounded-lg text-center text-lg font-black text-gray-900">
-                  </div>
-                </div>
-              </div>
-
-              <!-- Modo W -->
-              <div *ngIf="!estadoSwitch" class="py-6 text-center">
-                <div class="max-w-sm mx-auto bg-gray-100 p-6 rounded-xl border-2 border-gray-300">
-                  <h5 class="text-gray-900 font-black italic uppercase tracking-widest mb-4 text-sm">Declarar Ganador W
-                  </h5>
-                  <select [(ngModel)]="ganadorW"
-                    class="w-full bg-white text-emerald-600 font-black p-3 rounded-lg border-2 border-emerald-300">
-                    <option [value]="partidoSeleccionadoResultado.fk_equipo1" class="text-gray-900">{{
-                      partidoSeleccionadoResultado.name_eq_1 }}</option>
-                    <option [value]="partidoSeleccionadoResultado.fk_equipo2" class="text-gray-900">{{
-                      partidoSeleccionadoResultado.name_eq_2 }}</option>
+                <div class="flex flex-col items-center gap-1 flex-shrink-0">
+                  <span class="text-[9px] font-black text-gray-500 uppercase tracking-[0.3em]">¿Penaltis?</span>
+                  <select class="bg-white text-xs text-gray-900 px-2 py-1.5 rounded-lg border-2 border-rose-300 font-bold" [(ngModel)]="Ampliacion">
+                    <option value="N">❌ NO</option>
+                    <option value="S">✅ SÍ</option>
                   </select>
                 </div>
               </div>
 
+              <!-- Layout 2 columnas: Eq1 | Eq2 -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <!-- ══ COLUMNA EQ1 ══ -->
+                <div class="space-y-4">
+                  <!-- Logo + goles -->
+                  <div class="rounded-2xl overflow-hidden border-2 border-emerald-200 shadow-md">
+                    <div class="bg-gradient-to-r from-emerald-700 to-emerald-600 px-3 py-2 text-center">
+                      <span class="text-[11px] font-black uppercase italic tracking-widest text-white leading-tight block">{{ partidoSeleccionadoResultado.name_eq_1 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-gradient-to-b from-emerald-50 to-white px-4 py-3">
+                      <img (click)="verImagen(partidoSeleccionadoResultado.foto_eq1)" [src]="pathIm + partidoSeleccionadoResultado.foto_eq1"
+                        class="w-14 h-14 object-contain rounded-xl bg-white p-1 shadow-md border-2 border-emerald-200 cursor-pointer">
+                      <div *ngIf="estadoSwitch" class="text-center">
+                        <span class="text-[9px] font-black text-emerald-600 uppercase tracking-[0.2em] mb-1 block">Goles</span>
+                        <input type="number" [(ngModel)]="resultadoEq1"
+                          (ngModelChange)="generarSelectsAnotadores(1, partidoSeleccionadoResultado.fk_equipo1, partidoSeleccionadoResultado.fk_categoria_eq_1)"
+                          class="w-16 h-12 bg-gray-900 border-0 rounded-xl text-center text-2xl font-black text-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          style="font-variant-numeric: tabular-nums;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Anotadores Eq1 -->
+                  <div *ngIf="estadoSwitch" class="rounded-xl overflow-hidden border border-emerald-200 shadow-sm">
+                    <div class="bg-emerald-600 px-4 py-2 flex items-center gap-2">
+                      <span class="text-sm">⚽</span>
+                      <h6 class="text-[10px] font-black uppercase text-white tracking-widest m-0">Anotadores</h6>
+                    </div>
+                    <div class="p-3 bg-emerald-50">
+                      <div *ngFor="let s of anotadoresEq1; let i = index; trackBy: trackByIndex" class="mb-2">
+                        <ng-select [items]="jugadoresEq1" bindLabel="nombre"
+                          [ngModel]="getAnotador(1, i)" (change)="setAnotador(1, i, $event)"
+                          [placeholder]="'⚽ Gol ' + (i+1)" notFoundText="No encontrado"
+                          appendTo="body" class="ng-select-sm">
+                          <ng-template ng-option-tmp let-item="item">
+                            <div class="flex items-center justify-between gap-2 w-full rounded px-1"
+                                 [style.background-color]="item.sancionR === 1 ? '#fef2f2' : 'transparent'">
+                              <span [style.color]="item.sancionR === 1 ? '#dc2626' : 'inherit'"
+                                    [style.text-decoration]="item.sancionR === 1 ? 'line-through' : 'none'"
+                                    class="flex-1 font-medium">{{ item.nombre }}</span>
+                              <span *ngIf="item.sancionR === 1" class="text-[10px] font-black text-white bg-red-600 rounded px-1.5 py-0.5 flex-shrink-0 leading-none">🟥 ROJA</span>
+                            </div>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                      <p *ngIf="!anotadoresEq1.length" class="text-[11px] text-gray-400 text-center py-1">Sin goles</p>
+                    </div>
+                  </div>
+
+                  <!-- Disciplinario Eq1 -->
+                  <div *ngIf="estadoSwitch" class="space-y-3">
+                    <div class="rounded-lg overflow-hidden border-2 border-yellow-400 shadow-sm">
+                      <div class="bg-yellow-400 px-3 py-1.5 flex items-center gap-2">
+                        <span>🟨</span><label class="text-xs font-black text-yellow-900 uppercase m-0">Amarillas</label>
+                      </div>
+                      <div class="bg-yellow-50 p-3">
+                        <input type="number" class="w-full mb-3 bg-white border-2 border-yellow-300 rounded-lg text-center p-2 font-black text-gray-900 text-lg"
+                          [(ngModel)]="cantidadAmarillasEq1" (change)="generarTarjetas('eq1', 'amarilla')">
+                        <div *ngFor="let t of tarjetasAmarillasEq1; let i = index" class="mb-2">
+                          <ng-select [items]="jugadoresEq1" bindLabel="nombre"
+                            [ngModel]="getTarjeta('amarillaEq1', i)" (change)="setTarjeta('amarillaEq1', i, $event)"
+                            placeholder="🟨 Jugador" notFoundText="No encontrado" appendTo="body" class="ng-select-sm">
+                          </ng-select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="rounded-lg overflow-hidden border-2 border-red-500 shadow-sm">
+                      <div class="bg-red-500 px-3 py-1.5 flex items-center gap-2">
+                        <span>🟥</span><label class="text-xs font-black text-white uppercase m-0">Rojas</label>
+                      </div>
+                      <div class="bg-red-50 p-3">
+                        <input type="number" class="w-full mb-3 bg-white border-2 border-red-300 rounded-lg text-center p-2 font-black text-gray-900 text-lg"
+                          [(ngModel)]="cantidadRojasEq1" (change)="generarTarjetas('eq1', 'roja')">
+                        <div *ngFor="let t of tarjetasRojasEq1; let i = index" class="mb-2">
+                          <ng-select [items]="jugadoresEq1" bindLabel="nombre"
+                            [ngModel]="getTarjeta('rojaEq1', i)" (change)="setTarjeta('rojaEq1', i, $event)"
+                            placeholder="🟥 Jugador" notFoundText="No encontrado" appendTo="body" class="ng-select-sm">
+                          </ng-select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- JL Eq1 -->
+                  <div *ngIf="estadoSwitch" class="rounded-xl overflow-hidden border border-green-200 shadow-sm">
+                    <div class="bg-gradient-to-r from-green-700 to-emerald-600 px-4 py-2">
+                      <span class="text-[10px] font-black text-white uppercase tracking-[0.2em]">Infracción Fair Play</span>
+                    </div>
+                    <div class="p-3 bg-green-50">
+                      <select class="w-full bg-white text-sm text-gray-900 p-2 rounded-lg border-2 border-green-300 font-bold focus:border-green-500 outline-none" [(ngModel)]="JuegoLimpioEq1">
+                        <option [value]="0">— Sin infracción —</option>
+                        <option value="10">10 pts · Amarilla cuerpo técnico</option>
+                        <option value="20">20 pts · Expulsión cuerpo técnico</option>
+                        <option value="30">30 pts · Amonestación a barra</option>
+                        <option value="50">50 pts · Conducta antideportiva / invasión</option>
+                        <option value="50">50 pts · Faltas graves / desacato acudientes</option>
+                        <option value="70">70 pts · Expulsión por agresión verbal o física</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ══ COLUMNA EQ2 ══ -->
+                <div class="space-y-4">
+                  <!-- Logo + goles -->
+                  <div class="rounded-2xl overflow-hidden border-2 border-blue-200 shadow-md">
+                    <div class="bg-gradient-to-r from-blue-700 to-blue-600 px-3 py-2 text-center">
+                      <span class="text-[11px] font-black uppercase italic tracking-widest text-white leading-tight block">{{ partidoSeleccionadoResultado.name_eq_2 }}</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-gradient-to-b from-blue-50 to-white px-4 py-3">
+                      <img (click)="verImagen(partidoSeleccionadoResultado.foto_eq2)" [src]="pathIm + partidoSeleccionadoResultado.foto_eq2"
+                        class="w-14 h-14 object-contain rounded-xl bg-white p-1 shadow-md border-2 border-blue-200 cursor-pointer">
+                      <div *ngIf="estadoSwitch" class="text-center">
+                        <span class="text-[9px] font-black text-blue-600 uppercase tracking-[0.2em] mb-1 block">Goles</span>
+                        <input type="number" [(ngModel)]="resultadoEq2"
+                          (ngModelChange)="generarSelectsAnotadores(2, partidoSeleccionadoResultado.fk_equipo2, partidoSeleccionadoResultado.fk_categoria_eq_2)"
+                          class="w-16 h-12 bg-gray-900 border-0 rounded-xl text-center text-2xl font-black text-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          style="font-variant-numeric: tabular-nums;">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Anotadores Eq2 -->
+                  <div *ngIf="estadoSwitch" class="rounded-xl overflow-hidden border border-blue-200 shadow-sm">
+                    <div class="bg-blue-600 px-4 py-2 flex items-center gap-2">
+                      <span class="text-sm">⚽</span>
+                      <h6 class="text-[10px] font-black uppercase text-white tracking-widest m-0">Anotadores</h6>
+                    </div>
+                    <div class="p-3 bg-blue-50">
+                      <div *ngFor="let s of anotadoresEq2; let i = index; trackBy: trackByIndex" class="mb-2">
+                        <ng-select [items]="jugadoresEq2" bindLabel="nombre"
+                          [ngModel]="getAnotador(2, i)" (change)="setAnotador(2, i, $event)"
+                          [placeholder]="'⚽ Gol ' + (i+1)" notFoundText="No encontrado"
+                          appendTo="body" class="ng-select-sm">
+                          <ng-template ng-option-tmp let-item="item">
+                            <div class="flex items-center justify-between gap-2 w-full rounded px-1"
+                                 [style.background-color]="item.sancionR === 1 ? '#fef2f2' : 'transparent'">
+                              <span [style.color]="item.sancionR === 1 ? '#dc2626' : 'inherit'"
+                                    [style.text-decoration]="item.sancionR === 1 ? 'line-through' : 'none'"
+                                    class="flex-1 font-medium">{{ item.nombre }}</span>
+                              <span *ngIf="item.sancionR === 1" class="text-[10px] font-black text-white bg-red-600 rounded px-1.5 py-0.5 flex-shrink-0 leading-none">🟥 ROJA</span>
+                            </div>
+                          </ng-template>
+                        </ng-select>
+                      </div>
+                      <p *ngIf="!anotadoresEq2.length" class="text-[11px] text-gray-400 text-center py-1">Sin goles</p>
+                    </div>
+                  </div>
+
+                  <!-- Disciplinario Eq2 -->
+                  <div *ngIf="estadoSwitch" class="space-y-3">
+                    <div class="rounded-lg overflow-hidden border-2 border-yellow-400 shadow-sm">
+                      <div class="bg-yellow-400 px-3 py-1.5 flex items-center gap-2">
+                        <span>🟨</span><label class="text-xs font-black text-yellow-900 uppercase m-0">Amarillas</label>
+                      </div>
+                      <div class="bg-yellow-50 p-3">
+                        <input type="number" class="w-full mb-3 bg-white border-2 border-yellow-300 rounded-lg text-center p-2 font-black text-gray-900 text-lg"
+                          [(ngModel)]="cantidadAmarillasEq2" (change)="generarTarjetas('eq2', 'amarilla')">
+                        <div *ngFor="let t of tarjetasAmarillasEq2; let i = index" class="mb-2">
+                          <ng-select [items]="jugadoresEq2" bindLabel="nombre" bindValue="id"
+                            [(ngModel)]="tarjetasAmarillasEq2[i]"
+                            placeholder="🟨 Jugador" notFoundText="No encontrado" appendTo="body" class="ng-select-sm">
+                          </ng-select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="rounded-lg overflow-hidden border-2 border-red-500 shadow-sm">
+                      <div class="bg-red-500 px-3 py-1.5 flex items-center gap-2">
+                        <span>🟥</span><label class="text-xs font-black text-white uppercase m-0">Rojas</label>
+                      </div>
+                      <div class="bg-red-50 p-3">
+                        <input type="number" class="w-full mb-3 bg-white border-2 border-red-300 rounded-lg text-center p-2 font-black text-gray-900 text-lg"
+                          [(ngModel)]="cantidadRojasEq2" (change)="generarTarjetas('eq2', 'roja')">
+                        <div *ngFor="let t of tarjetasRojasEq2; let i = index" class="mb-2">
+                          <ng-select [items]="jugadoresEq2" bindLabel="nombre"
+                            [ngModel]="getTarjeta('rojaEq2', i)" (change)="setTarjeta('rojaEq2', i, $event)"
+                            placeholder="🟥 Jugador" notFoundText="No encontrado" appendTo="body" class="ng-select-sm">
+                          </ng-select>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- JL Eq2 -->
+                  <div *ngIf="estadoSwitch" class="rounded-xl overflow-hidden border border-green-200 shadow-sm">
+                    <div class="bg-gradient-to-r from-green-700 to-emerald-600 px-4 py-2">
+                      <span class="text-[10px] font-black text-white uppercase tracking-[0.2em]">Infracción Fair Play</span>
+                    </div>
+                    <div class="p-3 bg-green-50">
+                      <select class="w-full bg-white text-sm text-gray-900 p-2 rounded-lg border-2 border-green-300 font-bold focus:border-green-500 outline-none" [(ngModel)]="JuegoLimpioEq2">
+                        <option [value]="0">— Sin infracción —</option>
+                        <option value="10">10 pts · Amarilla cuerpo técnico</option>
+                        <option value="20">20 pts · Expulsión cuerpo técnico</option>
+                        <option value="30">30 pts · Amonestación a barra</option>
+                        <option value="50">50 pts · Conducta antideportiva / invasión</option>
+                        <option value="50">50 pts · Faltas graves / desacato acudientes</option>
+                        <option value="70">70 pts · Expulsión por agresión verbal o física</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- fin grid 2 col -->
+
+                <!-- Penaltis -->
+                <div *ngIf="Ampliacion == 'S'" class="rounded-xl overflow-hidden border-2 border-cyan-300 shadow-md text-center">
+                  <div class="bg-gradient-to-r from-cyan-700 to-sky-600 px-4 py-2">
+                    <span class="text-[10px] font-black text-white uppercase tracking-[0.2em]">Marcador Penaltis</span>
+                  </div>
+                  <div class="p-4 bg-cyan-50 flex justify-center items-center gap-5">
+                    <input type="number" [(ngModel)]="penaltisEq1"
+                      class="w-16 h-14 bg-gray-900 border-0 rounded-xl text-center text-2xl font-black text-cyan-400 outline-none focus:ring-2 focus:ring-cyan-400">
+                    <span class="text-cyan-700 text-2xl font-black italic">VS</span>
+                    <input type="number" [(ngModel)]="penaltisEq2"
+                      class="w-16 h-14 bg-gray-900 border-0 rounded-xl text-center text-2xl font-black text-cyan-400 outline-none focus:ring-2 focus:ring-cyan-400">
+                  </div>
+                </div>
+
+              <!-- Modo W -->
+              <div *ngIf="!estadoSwitch" class="py-4 text-center">
+                <div class="max-w-sm mx-auto rounded-xl overflow-hidden border-2 border-amber-300 shadow-md">
+                  <div class="bg-gradient-to-r from-amber-600 to-orange-500 px-4 py-3">
+                    <h5 class="text-white font-black italic uppercase tracking-widest text-sm m-0">Declarar Ganador W</h5>
+                  </div>
+                  <div class="bg-amber-50 p-4">
+                    <select [(ngModel)]="ganadorW"
+                      class="w-full bg-white text-gray-900 font-black p-3 rounded-lg border-2 border-amber-300 text-sm">
+                      <option [value]="partidoSeleccionadoResultado.fk_equipo1" class="text-gray-900">{{
+                        partidoSeleccionadoResultado.name_eq_1 }}</option>
+                      <option [value]="partidoSeleccionadoResultado.fk_equipo2" class="text-gray-900">{{
+                        partidoSeleccionadoResultado.name_eq_2 }}</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
               <!-- Botón guardar -->
-              <div class="mt-8 pb-8 text-center">
+              <div class="mt-6 pb-8 text-center">
                 <button *ngIf="!isLoading"
                   (click)="guardarResultadoP(partidoSeleccionadoResultado.id, idTorneo, partidoSeleccionadoResultado.fk_grupo)"
-                  class="w-full py-3 bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-black uppercase italic tracking-widest rounded-xl shadow-lg hover:shadow-xl transition-all active:scale-95">
+                  class="w-full py-4 font-black uppercase italic tracking-widest rounded-2xl shadow-xl transition-all active:scale-95 text-white border-0"
+                  style="background: linear-gradient(135deg, #064e3b 0%, #059669 50%, #10b981 100%); box-shadow: 0 8px 24px rgba(16,185,129,0.4);">
                   <i class="fa fa-save mr-2"></i> REGISTRAR RESULTADO FINAL
                 </button>
                 <div *ngIf="isLoading" class="flex flex-col items-center py-3">

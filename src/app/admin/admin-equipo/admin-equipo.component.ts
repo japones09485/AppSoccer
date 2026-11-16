@@ -58,6 +58,7 @@ export class AdminEquipoComponent implements OnInit {
   fileNames: { [key: number]: string } = {};
   @ViewChild('imageCropperRef') private imageCropperRef!: ImageCropperComponent;
   creandoD = false;
+  editIdDir: number | null = null;
   DireccionForm!: FormGroup;
   isLoading = false;
 
@@ -699,6 +700,7 @@ export class AdminEquipoComponent implements OnInit {
   }
 
   addTecnico() {
+    this.editIdDir = null;
     this.creandoD = true;
     this.initFormDir();
     this.frmGuardar = new FormData();
@@ -706,8 +708,24 @@ export class AdminEquipoComponent implements OnInit {
     this.fileNames = {};
   }
 
+  editTecnico(dir: any) {
+    this.editIdDir = dir.id;
+    this.creandoD = true;
+    this.frmGuardar = new FormData();
+    this.filePreviews = dir.img1 ? { 1: this.pathIm + dir.img1 } : {};
+    this.fileNames = {};
+    this.DireccionForm = this.fb.group({
+      nombre:         [dir.nombre,         Validators.required],
+      identificacion: [dir.identificacion, Validators.required],
+      correo:         [dir.correo,         [Validators.required, Validators.email]],
+      telefono:       [dir.telefono,       Validators.required],
+      tipo:           [dir.tipo,           Validators.required]
+    });
+  }
+
   cancel() {
     this.creandoD = false;
+    this.editIdDir = null;
   }
 
 
@@ -724,22 +742,35 @@ export class AdminEquipoComponent implements OnInit {
 
 
   saveTecnico() {
-
     this.frmGuardar.append('data', JSON.stringify(this.DireccionForm.value));
     this.frmGuardar.append('IdEquipo', JSON.stringify(this.usuario.fk_equipo));
 
-    this.isLoading = true;
-    this.apiRest.saveTecnico(this.frmGuardar).subscribe((data: any) => {
-      if (data.success) {
-        this.direccionEquipo = data.direccion;
-        Swal.fire(data.msj);
-        this.isLoading = false;
-        this.initFormDir();
-        this.creandoD = false;
-        this.frmGuardar = new FormData(); // limpiar formulario
-      }
-    });
-
+    if (this.editIdDir !== null) {
+      this.frmGuardar.append('IdDir', String(this.editIdDir));
+      this.isLoading = true;
+      this.apiRest.updateTecnico(this.frmGuardar).subscribe((data: any) => {
+        if (data.success) {
+          this.direccionEquipo = data.direccion;
+          Swal.fire(data.msj);
+          this.isLoading = false;
+          this.creandoD = false;
+          this.editIdDir = null;
+          this.frmGuardar = new FormData();
+        }
+      });
+    } else {
+      this.isLoading = true;
+      this.apiRest.saveTecnico(this.frmGuardar).subscribe((data: any) => {
+        if (data.success) {
+          this.direccionEquipo = data.direccion;
+          Swal.fire(data.msj);
+          this.isLoading = false;
+          this.initFormDir();
+          this.creandoD = false;
+          this.frmGuardar = new FormData();
+        }
+      });
+    }
   }
 
   deletedireccion(idDireccion: number) {

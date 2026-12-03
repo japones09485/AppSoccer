@@ -760,7 +760,7 @@
                       <i class="fa fa-plus"></i>
                     </button>
                   </div>
-                  <button *ngIf="perfilUsuario == 1" (click)="editNameGrupo(gr.id)"
+                  <button *ngIf="perfilUsuario == 1" (click)="editNameGrupo(gr)"
                     class="text-gray-500 hover:text-emerald-600">
                     <i class="fa fa-edit"></i>
                   </button>
@@ -838,7 +838,7 @@
         <!-- ================================================== -->
         <!-- FASE 2                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 2 && torneoSelect.ValidF1 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -895,7 +895,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -972,7 +972,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -1162,7 +1162,7 @@
         <!-- ================================================== -->
         <!-- FASE 3                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 3 && torneoSelect.ValidF2 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -1221,7 +1221,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -1301,7 +1301,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -1491,7 +1491,7 @@
         <!-- ================================================== -->
         <!-- FASE 4                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 4 && torneoSelect.ValidF3 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -1549,7 +1549,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -1626,7 +1626,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -1815,7 +1815,7 @@
         <!-- ================================================== -->
         <!-- FASE 5                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 5 && torneoSelect.ValidF4 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -1872,7 +1872,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -1948,7 +1948,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -2137,7 +2137,7 @@
         <!-- ================================================== -->
         <!-- FASE 6                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 6 && torneoSelect.ValidF5 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -2193,7 +2193,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -2269,7 +2269,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -2458,7 +2458,7 @@
         <!-- ================================================== -->
         <!-- FASE 7                                             -->
         <!-- ================================================== -->
-        <section class="min-h-screen p-2 md:p-6 text-gray-800 antialiased">
+        <section class="p-2 md:p-6 text-gray-800 antialiased">
           <div *ngIf="numero_fases >= 7 && torneoSelect.ValidF6 != 0" class="w-full space-y-6">
             <div class="relative overflow-hidden bg-white border border-gray-200 rounded-2xl p-4 md:p-6 shadow-lg">
               <div class="flex flex-col lg:flex-row items-center justify-between gap-4 relative z-10">
@@ -2513,7 +2513,7 @@
                           +
                         </button>
 
-                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                        <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                           class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                           title="Editar nombre grupo">
                           <i class="fa fa-edit text-xs"></i>
@@ -2589,7 +2589,7 @@
                         +
                       </button>
 
-                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr.id)" type="button"
+                      <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
                         class="w-8 h-8 flex items-center justify-center rounded-lg bg-green-400 text-zinc-900 hover:bg-white transition-all shadow-md"
                         title="Editar nombre grupo">
                         <i class="fa fa-edit text-xs"></i>
@@ -3326,177 +3326,10 @@
                       <!-- Botón Ver Resultados (Modal) -->
                       <button type="button" (click)="VerResultados(partido)"
                         *ngIf="partido.estado > 1"
-                        class="flex items-center justify-center w-10 h-10 bg-rose-100 text-rose-600 border border-rose-300 rounded-xl"
-                        data-bs-toggle="modal" [attr.data-bs-target]="'#InfoM' + partido.id">
+                        class="flex items-center justify-center w-10 h-10 bg-rose-100 text-rose-600 border border-rose-300 rounded-xl">
                         <i class="fa fa-info"></i>
                       </button>
 
-                      <div class="modal fade px-4" [id]="'InfoM' + partido.id" data-bs-backdrop="false"
-                        style="background: rgba(0, 0, 0, 0.5);" tabindex="-1" aria-hidden="true">
-                        <div class="modal-dialog modal-lg modal-dialog-centered">
-                          <div
-                            class="modal-content border-0 bg-white shadow-xl rounded-[2rem] overflow-hidden border border-gray-200">
-                            <div class="flex flex-col max-h-[90vh]">
-                              <div class="flex items-center justify-between p-5 bg-gray-100 border-b border-gray-200">
-                                <div class="flex items-center gap-3">
-                                  <div class="w-2 h-8 bg-rose-500 rounded-full shadow-[0_0_15px_rgba(244,63,94,0.5)]">
-                                  </div>
-                                  <h1 class="text-xl font-black uppercase italic tracking-wider text-gray-900 m-0">
-                                    Resultados del Partido</h1>
-                                </div>
-                                <button type="button"
-                                  class="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-200 text-gray-600 hover:text-white hover:bg-red-600 transition-all border-none"
-                                  data-bs-dismiss="modal">
-                                  <i class="fa fa-times"></i>
-                                </button>
-                              </div>
-                              <div class="modal-body !p-6 overflow-y-auto custom-scrollbar bg-white">
-                                <div class="container-fluid" *ngIf="ResultadosEq1 && ResultadosEq2">
-                                  <div class="row g-4">
-                                    <!-- Equipo 1 -->
-                                    <div class="col-md-6">
-                                      <div
-                                        class="h-full bg-gray-100 rounded-[2rem] border border-gray-200 overflow-hidden flex flex-col shadow-md">
-                                        <div class="bg-emerald-600 p-3 text-center">
-                                          <span
-                                            class="text-sm font-black uppercase italic tracking-widest text-white">{{
-                                            ResultadosEq1.nombre }}</span>
-                                        </div>
-                                        <div class="p-5 flex flex-col items-center flex-grow">
-                                          <img (click)="verImagen(ResultadosEq1.foto)" [src]="pathIm + ResultadosEq1.foto"
-                                            class="w-24 h-24 object-contain rounded-2xl bg-white p-2 mb-4 shadow-lg border-4 border-gray-300">
-                                          <div class="flex flex-col items-center mb-6">
-                                            <span
-                                              class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Goles</span>
-                                            <span class="text-5xl font-black text-gray-900 italic tracking-tighter">{{
-                                              ResultadosEq1.resultado.goles }}</span>
-                                            <div
-                                              class="mt-2 px-3 py-1 bg-emerald-100 rounded-full border border-emerald-200">
-                                              <span class="text-[10px] font-bold text-emerald-700 uppercase">Juego
-                                                Limpio: {{ ResultadosEq1.resultado.juego_limpio }}</span>
-                                            </div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq1.goles.length > 0" class="w-full space-y-3 mb-6">
-                                            <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
-                                              <i class="fas fa-futbol text-emerald-600 text-xs"></i>
-                                              <h6
-                                                class="text-[10px] font-black uppercase text-gray-600 m-0 tracking-widest">
-                                                Goleadores</h6>
-                                            </div>
-                                            <div class="grid grid-cols-1 gap-1">
-                                              <div *ngFor="let nombre of ResultadosEq1.goles"
-                                                class="flex items-center gap-2 text-xs text-gray-800 bg-gray-200 p-2 rounded-lg border border-gray-300">
-                                                <span class="text-emerald-600">⚽</span> {{ nombre }}
-                                              </div>
-                                            </div>
-                                          </div>
-                                          <div
-                                            class="w-full bg-gray-200 rounded-xl p-3 border border-gray-300 mb-6 text-center"
-                                            *ngIf="ResultadosEq1.resultado.ampli_penaltis">
-                                            <span
-                                              class="text-[10px] font-bold text-gray-600 uppercase block mb-1">Penaltis</span>
-                                            <span class="text-lg font-black text-cyan-600 italic">{{
-                                              ResultadosEq1.resultado.ampli_penaltis }}</span>
-                                          </div>
-                                          <div class="w-full space-y-4">
-                                            <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
-                                              <i class="fas fa-id-card text-rose-600 text-xs"></i>
-                                              <h6
-                                                class="text-[10px] font-black uppercase text-gray-600 m-0 tracking-widest">
-                                                Sanciones</h6>
-                                            </div>
-                                            <div *ngIf="ResultadosEq1.amarillas.length > 0"
-                                              class="flex flex-wrap gap-2">
-                                              <div *ngFor="let nombre of ResultadosEq1.amarillas"
-                                                class="px-2 py-1 bg-yellow-100 border border-yellow-300 rounded text-[10px] text-yellow-800 font-bold">
-                                                🟨 {{ nombre }}</div>
-                                            </div>
-                                            <div *ngIf="ResultadosEq1.rojas.length > 0" class="flex flex-wrap gap-2">
-                                              <div *ngFor="let nombre of ResultadosEq1.rojas"
-                                                class="px-2 py-1 bg-rose-100 border border-rose-300 rounded text-[10px] text-rose-800 font-bold">
-                                                🟥 {{ nombre }}</div>
-                                            </div>
-                                            <div *ngIf="ResultadosEq1.amarillas.length === 0 && ResultadosEq1.rojas.length === 0"
-                                              class="text-[10px] text-gray-400 italic text-center py-1">Sin sanciones</div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                    <!-- Equipo 2 -->
-                                    <div class="col-md-6">
-                                      <div
-                                        class="h-full bg-gray-100 rounded-[2rem] border border-gray-200 overflow-hidden flex flex-col shadow-md">
-                                        <div class="bg-blue-600 p-3 text-center">
-                                          <span
-                                            class="text-sm font-black uppercase italic tracking-widest text-white">{{
-                                            ResultadosEq2.nombre }}</span>
-                                        </div>
-                                        <div class="p-5 flex flex-col items-center flex-grow">
-                                          <img (click)="verImagen(ResultadosEq2.foto)" [src]="pathIm + ResultadosEq2.foto"
-                                            class="w-24 h-24 object-contain rounded-2xl bg-white p-2 mb-4 shadow-lg border-4 border-gray-300">
-                                          <div class="flex flex-col items-center mb-6">
-                                            <span
-                                              class="text-[10px] font-bold text-gray-500 uppercase tracking-[0.2em] mb-1">Goles</span>
-                                            <span class="text-5xl font-black text-gray-900 italic tracking-tighter">{{
-                                              ResultadosEq2.resultado.goles }}</span>
-                                            <div class="mt-2 px-3 py-1 bg-blue-100 rounded-full border border-blue-200">
-                                              <span class="text-[10px] font-bold text-blue-700 uppercase">Juego
-                                                Limpio: {{ ResultadosEq2.resultado.juego_limpio }}</span>
-                                            </div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq2.goles.length > 0" class="w-full space-y-3 mb-6">
-                                            <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
-                                              <i class="fas fa-futbol text-blue-600 text-xs"></i>
-                                              <h6
-                                                class="text-[10px] font-black uppercase text-gray-600 m-0 tracking-widest">
-                                                Goleadores</h6>
-                                            </div>
-                                            <div class="grid grid-cols-1 gap-1">
-                                              <div *ngFor="let nombre of ResultadosEq2.goles"
-                                                class="flex items-center gap-2 text-xs text-gray-800 bg-gray-200 p-2 rounded-lg border border-gray-300">
-                                                <span class="text-blue-600">⚽</span> {{ nombre }}
-                                              </div>
-                                            </div>
-                                          </div>
-                                          <div
-                                            class="w-full bg-gray-200 rounded-xl p-3 border border-gray-300 mb-6 text-center"
-                                            *ngIf="ResultadosEq2.resultado.ampli_penaltis">
-                                            <span
-                                              class="text-[10px] font-bold text-gray-600 uppercase block mb-1">Penaltis</span>
-                                            <span class="text-lg font-black text-cyan-600 italic">{{
-                                              ResultadosEq2.resultado.ampli_penaltis }}</span>
-                                          </div>
-                                          <div class="w-full space-y-4">
-                                            <div class="flex items-center gap-2 border-b border-gray-300 pb-2">
-                                              <i class="fas fa-id-card text-rose-600 text-xs"></i>
-                                              <h6
-                                                class="text-[10px] font-black uppercase text-gray-600 m-0 tracking-widest">
-                                                Sanciones</h6>
-                                            </div>
-                                            <div *ngIf="ResultadosEq2.amarillas.length > 0"
-                                              class="flex flex-wrap gap-2">
-                                              <div *ngFor="let nombre of ResultadosEq2.amarillas"
-                                                class="px-2 py-1 bg-yellow-100 border border-yellow-300 rounded text-[10px] text-yellow-800 font-bold">
-                                                🟨 {{ nombre }}</div>
-                                            </div>
-                                            <div *ngIf="ResultadosEq2.rojas.length > 0" class="flex flex-wrap gap-2">
-                                              <div *ngFor="let nombre of ResultadosEq2.rojas"
-                                                class="px-2 py-1 bg-rose-100 border border-rose-300 rounded text-[10px] text-rose-800 font-bold">
-                                                🟥 {{ nombre }}</div>
-                                            </div>
-                                            <div *ngIf="ResultadosEq2.amarillas.length === 0 && ResultadosEq2.rojas.length === 0"
-                                              class="text-[10px] text-gray-400 italic text-center py-1">Sin sanciones</div>
-                                          </div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
 
 
                       <!-- Botón Titulares -->
@@ -3577,150 +3410,12 @@
                   <ng-container *ngFor="let partido of (grupo.value | ensureArray)">
                   <div *ngIf="partido.estado != 4 || perfilUsuario == 1" class="it-cal-card">
 
-                    <!-- Modal: Resultados del Partido -->
-                    <div class="modal fade px-4" [id]="'Info' + partido.id" data-bs-backdrop="false"
-                      style="background: rgba(0, 0, 0, 0.5);" tabindex="-1" aria-hidden="true">
-                      <div class="modal-dialog modal-lg modal-dialog-centered">
-                        <div class="modal-content it-modal-content border-0 shadow-xl rounded-[2rem] overflow-hidden">
-                          <div class="flex flex-col max-h-[90vh]">
-                            <div class="it-modal-header flex items-center justify-between p-5 border-b">
-                              <div class="flex items-center gap-3">
-                                <div class="w-2 h-8 bg-rose-500 rounded-full shadow-[0_0_15px_rgba(244,63,94,0.5)]"></div>
-                                <h1 class="it-modal-title text-xl font-black uppercase italic tracking-wider m-0">
-                                  Resultados del Partido</h1>
-                              </div>
-                              <button type="button"
-                                class="it-modal-close w-10 h-10 flex items-center justify-center rounded-xl transition-all border-none hover:bg-red-600 hover:!text-white"
-                                data-bs-dismiss="modal">
-                                <i class="fa fa-times"></i>
-                              </button>
-                            </div>
-                            <div class="it-modal-body modal-body !p-6 overflow-y-auto custom-scrollbar">
-                              <div class="container-fluid" *ngIf="ResultadosEq1 && ResultadosEq2">
-                                <div class="row g-4">
-                                  <!-- Equipo 1 -->
-                                  <div class="col-md-6">
-                                    <div class="it-modal-eq-card h-full rounded-[2rem] border overflow-hidden flex flex-col shadow-md">
-                                      <div class="bg-emerald-600 p-3 text-center">
-                                        <span class="text-sm font-black uppercase italic tracking-widest text-white">{{ ResultadosEq1.nombre }}</span>
-                                      </div>
-                                      <div class="p-5 flex flex-col items-center flex-grow">
-                                        <img (click)="verImagen(ResultadosEq1.foto)" [src]="pathIm + ResultadosEq1.foto"
-                                          class="it-modal-logo w-24 h-24 object-contain rounded-2xl p-2 mb-4 shadow-lg border-4">
-                                        <div class="flex flex-col items-center mb-6">
-                                          <span class="it-modal-label text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Goles</span>
-                                          <span class="it-modal-score text-5xl font-black italic tracking-tighter">{{ ResultadosEq1.resultado.goles }}</span>
-                                          <div class="it-modal-jl-green mt-2 px-3 py-1 rounded-full border">
-                                            <span class="text-[10px] font-bold uppercase">Juego Limpio: {{ ResultadosEq1.resultado.juego_limpio }}</span>
-                                          </div>
-                                        </div>
-                                        <div *ngIf="ResultadosEq1.goles.length > 0" class="w-full space-y-3 mb-6">
-                                          <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
-                                            <i class="fas fa-futbol text-emerald-500 text-xs"></i>
-                                            <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Goleadores</h6>
-                                          </div>
-                                          <div class="grid grid-cols-1 gap-1">
-                                            <div *ngFor="let nombre of ResultadosEq1.goles"
-                                              class="it-modal-gol-card flex items-center gap-2 text-xs p-2 rounded-lg border">
-                                              <span class="text-emerald-500">⚽</span> {{ nombre }}
-                                            </div>
-                                          </div>
-                                        </div>
-                                        <div class="it-modal-penaltis w-full rounded-xl p-3 border mb-6 text-center"
-                                          *ngIf="ResultadosEq1.resultado.ampli_penaltis">
-                                          <span class="it-modal-label text-[10px] font-bold uppercase block mb-1">Penaltis</span>
-                                          <span class="it-modal-score-alt text-lg font-black italic">{{ ResultadosEq1.resultado.ampli_penaltis }}</span>
-                                        </div>
-                                        <div class="w-full space-y-4">
-                                          <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
-                                            <i class="fas fa-id-card text-rose-500 text-xs"></i>
-                                            <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Sanciones</h6>
-                                          </div>
-                                          <div *ngIf="ResultadosEq1.amarillas.length > 0" class="flex flex-wrap gap-2">
-                                            <div *ngFor="let nombre of ResultadosEq1.amarillas"
-                                              class="it-modal-san-yellow px-2 py-1 border rounded text-[10px] font-bold">
-                                              🟨 {{ nombre }}</div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq1.rojas.length > 0" class="flex flex-wrap gap-2">
-                                            <div *ngFor="let nombre of ResultadosEq1.rojas"
-                                              class="it-modal-san-red px-2 py-1 border rounded text-[10px] font-bold">
-                                              🟥 {{ nombre }}</div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq1.amarillas.length === 0 && ResultadosEq1.rojas.length === 0"
-                                            class="it-modal-empty text-[10px] italic text-center py-1">Sin sanciones</div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  <!-- Equipo 2 -->
-                                  <div class="col-md-6">
-                                    <div class="it-modal-eq-card h-full rounded-[2rem] border overflow-hidden flex flex-col shadow-md">
-                                      <div class="bg-blue-600 p-3 text-center">
-                                        <span class="text-sm font-black uppercase italic tracking-widest text-white">{{ ResultadosEq2.nombre }}</span>
-                                      </div>
-                                      <div class="p-5 flex flex-col items-center flex-grow">
-                                        <img (click)="verImagen(ResultadosEq2.foto)" [src]="pathIm + ResultadosEq2.foto"
-                                          class="it-modal-logo w-24 h-24 object-contain rounded-2xl p-2 mb-4 shadow-lg border-4">
-                                        <div class="flex flex-col items-center mb-6">
-                                          <span class="it-modal-label text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Goles</span>
-                                          <span class="it-modal-score text-5xl font-black italic tracking-tighter">{{ ResultadosEq2.resultado.goles }}</span>
-                                          <div class="it-modal-jl-blue mt-2 px-3 py-1 rounded-full border">
-                                            <span class="text-[10px] font-bold uppercase">Juego Limpio: {{ ResultadosEq2.resultado.juego_limpio }}</span>
-                                          </div>
-                                        </div>
-                                        <div *ngIf="ResultadosEq2.goles.length > 0" class="w-full space-y-3 mb-6">
-                                          <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
-                                            <i class="fas fa-futbol text-blue-500 text-xs"></i>
-                                            <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Goleadores</h6>
-                                          </div>
-                                          <div class="grid grid-cols-1 gap-1">
-                                            <div *ngFor="let nombre of ResultadosEq2.goles"
-                                              class="it-modal-gol-card flex items-center gap-2 text-xs p-2 rounded-lg border">
-                                              <span class="text-blue-500">⚽</span> {{ nombre }}
-                                            </div>
-                                          </div>
-                                        </div>
-                                        <div class="it-modal-penaltis w-full rounded-xl p-3 border mb-6 text-center"
-                                          *ngIf="ResultadosEq2.resultado.ampli_penaltis">
-                                          <span class="it-modal-label text-[10px] font-bold uppercase block mb-1">Penaltis</span>
-                                          <span class="it-modal-score-alt text-lg font-black italic">{{ ResultadosEq2.resultado.ampli_penaltis }}</span>
-                                        </div>
-                                        <div class="w-full space-y-4">
-                                          <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
-                                            <i class="fas fa-id-card text-rose-500 text-xs"></i>
-                                            <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Sanciones</h6>
-                                          </div>
-                                          <div *ngIf="ResultadosEq2.amarillas.length > 0" class="flex flex-wrap gap-2">
-                                            <div *ngFor="let nombre of ResultadosEq2.amarillas"
-                                              class="it-modal-san-yellow px-2 py-1 border rounded text-[10px] font-bold">
-                                              🟨 {{ nombre }}</div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq2.rojas.length > 0" class="flex flex-wrap gap-2">
-                                            <div *ngFor="let nombre of ResultadosEq2.rojas"
-                                              class="it-modal-san-red px-2 py-1 border rounded text-[10px] font-bold">
-                                              🟥 {{ nombre }}</div>
-                                          </div>
-                                          <div *ngIf="ResultadosEq2.amarillas.length === 0 && ResultadosEq2.rojas.length === 0"
-                                            class="it-modal-empty text-[10px] italic text-center py-1">Sin sanciones</div>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
                     <!-- Acciones -->
                     <div class="it-cal-actions">
                       <button type="button" (click)="VerResultados(partido)"
                         *ngIf="partido.estado > 1"
                         class="it-cal-btn-action it-cal-btn-rose"
-                        title="Resultado partido" data-bs-toggle="modal"
-                        [attr.data-bs-target]="'#Info' + partido.id">
+                        title="Resultado partido">
                         <i class="fa fa-search"></i>
                       </button>
                       <button type="button" (click)="VerTitulares(partido.id)"
@@ -3826,8 +3521,136 @@
                 </div>
               </div>
 
-
-
+              <!-- Modal único de Resultados del Partido (fuera del ngFor) -->
+              <div class="modal fade px-4" id="modalResultadosPartido" tabindex="-1" aria-hidden="true">
+                <div class="modal-dialog modal-lg modal-dialog-centered">
+                  <div class="modal-content it-modal-content border-0 shadow-xl rounded-[2rem] overflow-hidden">
+                    <div class="flex flex-col max-h-[90vh]">
+                      <div class="it-modal-header flex items-center justify-between p-5 border-b">
+                        <div class="flex items-center gap-3">
+                          <div class="w-2 h-8 bg-rose-500 rounded-full shadow-[0_0_15px_rgba(244,63,94,0.5)]"></div>
+                          <h1 class="it-modal-title text-xl font-black uppercase italic tracking-wider m-0">Resultados del Partido</h1>
+                        </div>
+                        <button type="button"
+                          class="it-modal-close w-10 h-10 flex items-center justify-center rounded-xl transition-all border-none hover:bg-red-600 hover:!text-white"
+                          data-bs-dismiss="modal">
+                          <i class="fa fa-times"></i>
+                        </button>
+                      </div>
+                      <div class="it-modal-body modal-body !p-6 overflow-y-auto custom-scrollbar">
+                        <div class="container-fluid" *ngIf="ResultadosEq1 && ResultadosEq2">
+                          <div class="row g-4">
+                            <!-- Equipo 1 -->
+                            <div class="col-md-6">
+                              <div class="it-modal-eq-card h-full rounded-[2rem] border overflow-hidden flex flex-col shadow-md">
+                                <div class="bg-emerald-600 p-3 text-center">
+                                  <span class="text-sm font-black uppercase italic tracking-widest text-white">{{ ResultadosEq1.nombre }}</span>
+                                </div>
+                                <div class="p-5 flex flex-col items-center flex-grow">
+                                  <img (click)="verImagen(ResultadosEq1.foto)" [src]="pathIm + ResultadosEq1.foto"
+                                    class="it-modal-logo w-24 h-24 object-contain rounded-2xl p-2 mb-4 shadow-lg border-4">
+                                  <div class="flex flex-col items-center mb-6">
+                                    <span class="it-modal-label text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Goles</span>
+                                    <span class="it-modal-score text-5xl font-black italic tracking-tighter">{{ ResultadosEq1.resultado.goles }}</span>
+                                    <div class="it-modal-jl-green mt-2 px-3 py-1 rounded-full border">
+                                      <span class="text-[10px] font-bold uppercase">Juego Limpio: {{ ResultadosEq1.resultado.juego_limpio }}</span>
+                                    </div>
+                                  </div>
+                                  <div *ngIf="ResultadosEq1.goles.length > 0" class="w-full space-y-3 mb-6">
+                                    <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
+                                      <i class="fas fa-futbol text-emerald-500 text-xs"></i>
+                                      <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Goleadores</h6>
+                                    </div>
+                                    <div class="grid grid-cols-1 gap-1">
+                                      <div *ngFor="let nombre of ResultadosEq1.goles"
+                                        class="it-modal-gol-card flex items-center gap-2 text-xs p-2 rounded-lg border">
+                                        <span class="text-emerald-500">⚽</span> {{ nombre }}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="it-modal-penaltis w-full rounded-xl p-3 border mb-6 text-center"
+                                    *ngIf="ResultadosEq1.resultado.ampli_penaltis">
+                                    <span class="it-modal-label text-[10px] font-bold uppercase block mb-1">Penaltis</span>
+                                    <span class="it-modal-score-alt text-lg font-black italic">{{ ResultadosEq1.resultado.ampli_penaltis }}</span>
+                                  </div>
+                                  <div class="w-full space-y-4">
+                                    <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
+                                      <i class="fas fa-id-card text-rose-500 text-xs"></i>
+                                      <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Sanciones</h6>
+                                    </div>
+                                    <div *ngIf="ResultadosEq1.amarillas.length > 0" class="flex flex-wrap gap-2">
+                                      <div *ngFor="let nombre of ResultadosEq1.amarillas"
+                                        class="it-modal-san-yellow px-2 py-1 border rounded text-[10px] font-bold">🟨 {{ nombre }}</div>
+                                    </div>
+                                    <div *ngIf="ResultadosEq1.rojas.length > 0" class="flex flex-wrap gap-2">
+                                      <div *ngFor="let nombre of ResultadosEq1.rojas"
+                                        class="it-modal-san-red px-2 py-1 border rounded text-[10px] font-bold">🟥 {{ nombre }}</div>
+                                    </div>
+                                    <div *ngIf="ResultadosEq1.amarillas.length === 0 && ResultadosEq1.rojas.length === 0"
+                                      class="it-modal-empty text-[10px] italic text-center py-1">Sin sanciones</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                            <!-- Equipo 2 -->
+                            <div class="col-md-6">
+                              <div class="it-modal-eq-card h-full rounded-[2rem] border overflow-hidden flex flex-col shadow-md">
+                                <div class="bg-blue-600 p-3 text-center">
+                                  <span class="text-sm font-black uppercase italic tracking-widest text-white">{{ ResultadosEq2.nombre }}</span>
+                                </div>
+                                <div class="p-5 flex flex-col items-center flex-grow">
+                                  <img (click)="verImagen(ResultadosEq2.foto)" [src]="pathIm + ResultadosEq2.foto"
+                                    class="it-modal-logo w-24 h-24 object-contain rounded-2xl p-2 mb-4 shadow-lg border-4">
+                                  <div class="flex flex-col items-center mb-6">
+                                    <span class="it-modal-label text-[10px] font-bold uppercase tracking-[0.2em] mb-1">Goles</span>
+                                    <span class="it-modal-score text-5xl font-black italic tracking-tighter">{{ ResultadosEq2.resultado.goles }}</span>
+                                    <div class="it-modal-jl-blue mt-2 px-3 py-1 rounded-full border">
+                                      <span class="text-[10px] font-bold uppercase">Juego Limpio: {{ ResultadosEq2.resultado.juego_limpio }}</span>
+                                    </div>
+                                  </div>
+                                  <div *ngIf="ResultadosEq2.goles.length > 0" class="w-full space-y-3 mb-6">
+                                    <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
+                                      <i class="fas fa-futbol text-blue-500 text-xs"></i>
+                                      <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Goleadores</h6>
+                                    </div>
+                                    <div class="grid grid-cols-1 gap-1">
+                                      <div *ngFor="let nombre of ResultadosEq2.goles"
+                                        class="it-modal-gol-card flex items-center gap-2 text-xs p-2 rounded-lg border">
+                                        <span class="text-blue-500">⚽</span> {{ nombre }}
+                                      </div>
+                                    </div>
+                                  </div>
+                                  <div class="it-modal-penaltis w-full rounded-xl p-3 border mb-6 text-center"
+                                    *ngIf="ResultadosEq2.resultado.ampli_penaltis">
+                                    <span class="it-modal-label text-[10px] font-bold uppercase block mb-1">Penaltis</span>
+                                    <span class="it-modal-score-alt text-lg font-black italic">{{ ResultadosEq2.resultado.ampli_penaltis }}</span>
+                                  </div>
+                                  <div class="w-full space-y-4">
+                                    <div class="it-modal-divider flex items-center gap-2 border-b pb-2">
+                                      <i class="fas fa-id-card text-rose-500 text-xs"></i>
+                                      <h6 class="it-modal-section-label text-[10px] font-black uppercase m-0 tracking-widest">Sanciones</h6>
+                                    </div>
+                                    <div *ngIf="ResultadosEq2.amarillas.length > 0" class="flex flex-wrap gap-2">
+                                      <div *ngFor="let nombre of ResultadosEq2.amarillas"
+                                        class="it-modal-san-yellow px-2 py-1 border rounded text-[10px] font-bold">🟨 {{ nombre }}</div>
+                                    </div>
+                                    <div *ngIf="ResultadosEq2.rojas.length > 0" class="flex flex-wrap gap-2">
+                                      <div *ngFor="let nombre of ResultadosEq2.rojas"
+                                        class="it-modal-san-red px-2 py-1 border rounded text-[10px] font-bold">🟥 {{ nombre }}</div>
+                                    </div>
+                                    <div *ngIf="ResultadosEq2.amarillas.length === 0 && ResultadosEq2.rojas.length === 0"
+                                      class="it-modal-empty text-[10px] italic text-center py-1">Sin sanciones</div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
 
             </div>
@@ -4776,6 +4599,23 @@
             </div>
           </div>
 
+          <!-- ── Reemplazar equipo ──────────────────────────────────────────── -->
+          <div class="bg-white dark:bg-zinc-900 border border-amber-200 dark:border-amber-700/30 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center gap-4">
+            <div class="flex items-center gap-3 flex-1 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center flex-shrink-0">
+                <i class="fa fa-refresh text-amber-600 dark:text-amber-400"></i>
+              </div>
+              <div class="min-w-0">
+                <p class="font-bold text-sm text-zinc-900 dark:text-white">Reemplazar un equipo</p>
+                <p class="text-xs text-zinc-500 dark:text-zinc-400 leading-tight mt-0.5">Cambia un equipo programado por otro en toda la programación del torneo (solo antes de registrar resultados).</p>
+              </div>
+            </div>
+            <button (click)="modalReemplazar = true"
+              class="shrink-0 inline-flex items-center gap-2 bg-amber-500 hover:bg-amber-600 text-white font-bold px-4 py-2 rounded-xl uppercase text-xs tracking-wider shadow transition-all active:scale-95">
+              <i class="fa fa-refresh"></i> Reemplazar equipo
+            </button>
+          </div>
+
           <!-- ── Manual visual completo ─────────────────────────────────────── -->
           <div class="bg-white dark:bg-zinc-900 border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden shadow-sm">
 
@@ -5238,6 +5078,57 @@
   </div>
 </div>
 
+
+<!-- ── Modal Reemplazar Equipo ──────────────────────────────────── -->
+<div *ngIf="modalReemplazar" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" (click)="modalReemplazar = false">
+  <div class="bg-white dark:bg-zinc-900 rounded-2xl shadow-2xl w-full max-w-md p-6 flex flex-col gap-5" (click)="$event.stopPropagation()">
+
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/30 flex items-center justify-center">
+          <i class="fa fa-refresh text-amber-600 dark:text-amber-400"></i>
+        </div>
+        <div>
+          <p class="font-bold text-sm text-zinc-900 dark:text-white">Reemplazar equipo</p>
+          <p class="text-xs text-zinc-500 dark:text-zinc-400">Antes de registrar cualquier resultado</p>
+        </div>
+      </div>
+      <button (click)="modalReemplazar = false" class="text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 transition-colors">
+        <i class="fa fa-times text-lg"></i>
+      </button>
+    </div>
+
+    <div class="flex flex-col gap-3">
+      <div>
+        <label class="block text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1">Equipo a reemplazar (sale)</label>
+        <select [(ngModel)]="reemplazarViejoId"
+          class="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option [ngValue]="null" disabled>Seleccioná el equipo que sale...</option>
+          <option *ngFor="let eq of equiposActivosEnTorneo" [ngValue]="+eq.id">{{ eq.nombre }}</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-zinc-600 dark:text-zinc-400 uppercase tracking-wider mb-1">Equipo de reemplazo (entra)</label>
+        <select [(ngModel)]="reemplazarNuevoId"
+          class="w-full rounded-xl border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-zinc-800 text-zinc-900 dark:text-white text-sm px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          <option [ngValue]="null" disabled>Seleccioná el equipo que entra...</option>
+          <option *ngFor="let eq of equiposInscritosNoActivos" [ngValue]="+eq.id">{{ eq.nombre }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex gap-3 pt-1">
+      <button (click)="modalReemplazar = false"
+        class="flex-1 px-4 py-2.5 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-700 dark:text-zinc-300 font-bold text-xs uppercase tracking-wider transition-all">
+        Cancelar
+      </button>
+      <button (click)="confirmarReemplazarEquipo()"
+        class="flex-[1.5] px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs uppercase tracking-wider shadow transition-all active:scale-95">
+        <i class="fa fa-refresh mr-1"></i> Confirmar reemplazo
+      </button>
+    </div>
+  </div>
+</div>
 
 <div class="modal fade" id="modalImagenGrande" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-lg">
@@ -5849,89 +5740,35 @@
     <div class="p-6 md:p-10 bg-white">
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
 
-        <div class="space-y-6 bg-zinc-50 p-6 rounded-[2rem] border border-zinc-200 shadow-sm">
+        <div class="space-y-4 bg-zinc-50 p-6 rounded-[2rem] border border-zinc-200 shadow-sm">
           <h5 class="text-center font-black uppercase italic tracking-widest text-blue-600 text-lg">Equipo 1</h5>
-
           <div class="space-y-2">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccione
-              Tipo</label>
-            <select (change)="onControlTipo1($event)" [(ngModel)]="tipo1Efr"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-blue-500 transition-all shadow-sm">
-              <option value="">-- Seleccione tipo --</option>
-              <option value="grupo">Grupo</option>
-              <option value="recla">Reclasificación</option>
+            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Emparejamiento</label>
+            <select [(ngModel)]="slot1Id" (ngModelChange)="onSlot1Change()"
+              class="w-full appearance-none bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-blue-500 transition-all shadow-sm">
+              <option [ngValue]="null">— Seleccione slot —</option>
+              <option *ngFor="let s of emparejamientosSlots" [ngValue]="s.id">{{ slotLabel(s) }}</option>
             </select>
           </div>
-
-          <div class="space-y-2 animate-in slide-in-from-top-2" *ngIf="controlTipo1 == 'grupo'">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccionar
-              Grupo</label>
-            <select [(ngModel)]="Equipo1gr" (change)="actualizarOpciones()"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-blue-500 transition-all shadow-sm">
-              <option [ngValue]="null" disabled selected>-- Seleccione Grupo --</option>
-              <option *ngFor="let gr of gruposPorFase[FaseActual-1]" [ngValue]="gr.id">
-                {{ gr.nombre }}
-              </option>
-            </select>
-          </div>
-
-          <div class="space-y-2 animate-in slide-in-from-top-2"
-            *ngIf="controlTipo1 == 'grupo' || controlTipo1 == 'recla'">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccionar
-              Posición</label>
-            <select [(ngModel)]="Posicion1gr"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-blue-500 transition-all shadow-sm">
-              <option [value]="null" disabled selected>-- Seleccione posición --</option>
-              <ng-container *ngIf="controlTipo1 == 'grupo'">
-                <option *ngFor="let op of opcionesPuestos" [value]="op.value">{{ op.texto }}</option>
-              </ng-container>
-              <ng-container *ngIf="controlTipo1 == 'recla'">
-                <option *ngFor="let op of opcionesPuestosCL" [value]="op.value">{{ op.texto }}</option>
-              </ng-container>
-            </select>
+          <div *ngIf="slot1Id" class="flex items-center gap-2 px-3 py-2 bg-blue-50 border border-blue-200 rounded-xl text-xs font-bold text-blue-700">
+            <i class="fa fa-check-circle text-blue-500"></i>
+            <span>{{ tipo1Efr === 'grupo' ? 'Grupo' : 'Reclasificación' }} · Pos. {{ Posicion1gr }}</span>
           </div>
         </div>
 
-        <div class="space-y-6 bg-zinc-50 p-6 rounded-[2rem] border border-zinc-200 shadow-sm">
+        <div class="space-y-4 bg-zinc-50 p-6 rounded-[2rem] border border-zinc-200 shadow-sm">
           <h5 class="text-center font-black uppercase italic tracking-widest text-emerald-600 text-lg">Equipo 2</h5>
-
           <div class="space-y-2">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccione
-              Tipo</label>
-            <select (change)="onControlTipo2($event)" [(ngModel)]="tipo2Efr"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-emerald-500 transition-all shadow-sm">
-              <option value="">-- Seleccione tipo --</option>
-              <option value="grupo">Grupo</option>
-              <option value="recla">Reclasificación</option>
+            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Emparejamiento</label>
+            <select [(ngModel)]="slot2Id" (ngModelChange)="onSlot2Change()"
+              class="w-full appearance-none bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-emerald-500 transition-all shadow-sm">
+              <option [ngValue]="null">— Seleccione slot —</option>
+              <option *ngFor="let s of emparejamientosSlots" [ngValue]="s.id">{{ slotLabel(s) }}</option>
             </select>
           </div>
-
-          <div class="space-y-2 animate-in slide-in-from-top-2" *ngIf="controlTipo2 == 'grupo'">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccionar
-              Grupo</label>
-            <select [(ngModel)]="Equipo2gr" (change)="actualizarOpciones()"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-emerald-500 transition-all shadow-sm">
-              <option [ngValue]="null" disabled selected>-- Seleccione Grupo --</option>
-              <option *ngFor="let gr of gruposPorFase[FaseActual-1]" [ngValue]="gr.id">
-                {{ gr.nombre }}
-              </option>
-            </select>
-          </div>
-
-          <div class="space-y-2 animate-in slide-in-from-top-2"
-            *ngIf="controlTipo2 == 'grupo' || controlTipo2 == 'recla'">
-            <label class="block text-[10px] font-black uppercase text-zinc-500 tracking-widest ml-2">Seleccionar
-              Posición</label>
-            <select [(ngModel)]="Posicion2gr"
-              class="w-full bg-white border-2 border-zinc-200 rounded-2xl px-6 py-4 text-zinc-900 font-extrabold outline-none focus:border-emerald-500 transition-all shadow-sm">
-              <option [value]="null" disabled selected>-- Seleccione posición --</option>
-              <ng-container *ngIf="controlTipo2 == 'grupo'">
-                <option *ngFor="let op of opcionesPuestos" [value]="op.value">{{ op.texto }}</option>
-              </ng-container>
-              <ng-container *ngIf="controlTipo2 == 'recla'">
-                <option *ngFor="let op of opcionesPuestosCL2" [value]="op.value">{{ op.texto }}</option>
-              </ng-container>
-            </select>
+          <div *ngIf="slot2Id" class="flex items-center gap-2 px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-xs font-bold text-emerald-700">
+            <i class="fa fa-check-circle text-emerald-500"></i>
+            <span>{{ tipo2Efr === 'grupo' ? 'Grupo' : 'Reclasificación' }} · Pos. {{ Posicion2gr }}</span>
           </div>
         </div>
 
@@ -6073,14 +5910,39 @@
         </button>
       </div>
 
-      <div class="p-10 bg-white space-y-4">
-        <label class="block text-[10px] font-black uppercase text-emerald-600 tracking-[0.3em] ml-2">Nombre del
-          Grupo</label>
-        <div class="relative">
-          <input type="text" [(ngModel)]="nombreGrupoEdit"
-            class="w-full bg-zinc-50 border-2 border-zinc-200 rounded-2xl px-6 py-5 text-zinc-900 font-extrabold text-xl outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 transition-all text-center uppercase placeholder:text-zinc-300"
-            placeholder="Ej: GRUPO A">
+      <div class="p-8 bg-white space-y-5">
+
+        <!-- Badge de fase -->
+        <div class="flex items-center gap-3">
+          <span class="bg-blue-600 text-white text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
+            Fase {{ GrupoEditar?.fase }}
+          </span>
+          <span class="text-[10px] font-black uppercase text-zinc-400 tracking-[0.2em]">Selecciona el nuevo nombre</span>
         </div>
+
+        <!-- Select nativo estilizado -->
+        <div class="relative">
+          <select [(ngModel)]="nombreGrupoEdit"
+            class="w-full appearance-none bg-zinc-50 border-2 border-zinc-200 rounded-2xl px-5 py-4 pr-12 font-bold uppercase text-zinc-800 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 outline-none cursor-pointer transition-all"
+            style="font-size:0.9rem;">
+            <option value="">— Selecciona nombre — Fase {{ GrupoEditar?.fase }}</option>
+            <option *ngFor="let g of empGruposCatalogo" [value]="g.nombre">{{ g.nombre }}</option>
+          </select>
+          <div class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-zinc-400">
+            <i class="fa fa-chevron-down"></i>
+          </div>
+        </div>
+        <p *ngIf="!empGruposCatalogo.length" class="text-xs text-orange-500 font-bold text-center">
+          No hay grupos en el catálogo. Agrégalos en Administrador → Grupos.
+        </p>
+
+        <!-- Valor seleccionado -->
+        <div *ngIf="nombreGrupoEdit"
+          class="bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3 flex items-center gap-3">
+          <i class="fa fa-check-circle text-emerald-500 text-lg"></i>
+          <span class="text-emerald-700 font-black uppercase text-sm">{{ nombreGrupoEdit }}</span>
+        </div>
+
       </div>
 
       <div class="p-8 bg-zinc-50 border-t border-zinc-100 flex flex-col md:flex-row gap-4 justify-end">

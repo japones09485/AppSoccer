@@ -177,6 +177,11 @@ export class ApiService {
         tipoEq2: string;
         grupoEq2: string;
         posEq2: number;
+        fecha?: string;
+        hora?: string;
+        cancha?: string;
+        slotId1?: number;
+        slotId2?: number;
       }[];
     }[],
     programacion: {
@@ -189,9 +194,14 @@ export class ApiService {
       cancha: string;
       juez: string;
       delegado: string;
+      grupo: string;
     }[] = []
   ) {
     return this.http.post(this.urlAPI + `Rest_api/cargarGruposExcel`, { idTorneo, grupos, fases, programacion });
+  }
+
+  reemplazarEquipo(idTorneo: number, idEquipoViejo: number, idEquipoNuevo: number) {
+    return this.http.post(this.urlAPI + `Rest_api/reemplazarEquipo`, { idTorneo, idEquipoViejo, idEquipoNuevo });
   }
 
   get_user_perfil(perfil: number) {
@@ -286,6 +296,23 @@ export class ApiService {
   deleteCancha(id: number) {
     return this.http.post(this.urlAPI + `Rest_api/deleteCancha`, { id });
   }
+
+  getEmpGrupos() {
+    return this.http.get(this.urlAPI + `Rest_api/getEmpGrupos`);
+  }
+
+  saveEmpGrupo(payload: any) {
+    return this.http.post(this.urlAPI + `Rest_api/saveEmpGrupo`, payload);
+  }
+
+  deleteEmpGrupo(id: number) {
+    return this.http.post(this.urlAPI + `Rest_api/deleteEmpGrupo`, { id });
+  }
+
+  getEmparejamientos() { return this.http.get(this.urlAPI + `Rest_api/getEmparejamientos`); }
+  saveEmparejamiento(payload: any) { return this.http.post(this.urlAPI + `Rest_api/saveEmparejamiento`, payload); }
+  deleteEmparejamiento(id: number) { return this.http.post(this.urlAPI + `Rest_api/deleteEmparejamiento`, { id }); }
+  generateEmparejamientos() { return this.http.post(this.urlAPI + `Rest_api/generateEmparejamientos`, {}); }
 
 
   get_All_categorias() {

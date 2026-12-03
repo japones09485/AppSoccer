@@ -136,6 +136,8 @@ export class InfoTorneoComponent implements OnInit {
   controlTipo2 = '';
   nombreFaseEdit = '';
   nombreGrupoEdit = '';
+  empGruposCatalogo: any[] = [];
+  showGrupoDropdown = false;
   Ampliacion = '';
   perfilUsuario: any;
   modalVerJugador!: Modal;
@@ -1216,18 +1218,21 @@ export class InfoTorneoComponent implements OnInit {
 
   editNameGrupo(grupo: any) {
     this.GrupoEditar = grupo;
-    this.mdNameGrupo = true;
-
-    // Espera a que Angular actualice el DOM
-    setTimeout(() => {
-      const modalElement = document.getElementById('NamesGrupo');
-      if (modalElement) {
-        const modal = new Modal(modalElement);
-        modal.show();
-      } else {
-        console.error('Modal element not found!');
-      }
-    }, 0);
+    this.nombreGrupoEdit = '';
+    this.showGrupoDropdown = false;
+    this.apiRest.getEmpGrupos().subscribe((r: any) => {
+      const seen = new Set<string>();
+      this.empGruposCatalogo = (r.grupos || []).filter((g: any) => {
+        if (seen.has(g.nombre)) return false;
+        seen.add(g.nombre);
+        return true;
+      });
+      this.mdNameGrupo = true;
+      setTimeout(() => {
+        const modalElement = document.getElementById('NamesGrupo');
+        if (modalElement) { new Modal(modalElement).show(); }
+      }, 0);
+    });
   }
 
   NuevoPartido(grupo: any) {

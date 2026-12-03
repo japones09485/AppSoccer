@@ -10,7 +10,7 @@
     </div>
 
     <!-- Links desktop -->
-    <nav class="top-nav-links">
+    <nav class="top-nav-links top-nav-links-scrollable">
       <a href="#" (click)="activarComp('panelV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['panelV']"><i class="fa fa-home"></i><span>Inicio</span></a>
       <a href="#" (click)="activarComp('torneosV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['torneosV']"><i class="fa fa-trophy"></i><span>Torneos</span></a>
       <a href="#" (click)="activarComp('equiposV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['equiposV']"><i class="fa fa-shield"></i><span>Clubes</span></a>
@@ -21,6 +21,8 @@
       <a href="#" (click)="activarComp('juecesV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['juecesV']"><i class="fa fa-gavel"></i><span>Árbitros</span></a>
       <a href="#" (click)="activarComp('ciudadesV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['ciudadesV']"><i class="fa fa-globe"></i><span>Ciudades</span></a>
       <a href="#" (click)="activarComp('formulariosV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['formulariosV']"><i class="fa fa-file-text-o"></i><span>Formularios</span></a>
+      <a href="#" (click)="activarComp('empGruposV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['empGruposV']"><i class="fa fa-object-group"></i><span>Grupos</span></a>
+      <a href="#" (click)="activarComp('emparejamientosV'); $event.preventDefault()" class="top-nav-link" [class.is-active]="estados['emparejamientosV']"><i class="fa fa-link"></i><span>Emparejamientos</span></a>
     </nav>
 
     <div class="top-nav-right">
@@ -68,6 +70,12 @@
     </a>
     <a href="#" (click)="activarComp('formulariosV'); menuOpen=false; $event.preventDefault()" class="top-nav-mobile-link" [class.is-active]="estados['formulariosV']">
       <i class="fa fa-wpforms"></i>Formularios
+    </a>
+    <a href="#" (click)="activarComp('empGruposV'); menuOpen=false; $event.preventDefault()" class="top-nav-mobile-link" [class.is-active]="estados['empGruposV']">
+      <i class="fa fa-object-group"></i>Grupos
+    </a>
+    <a href="#" (click)="activarComp('emparejamientosV'); menuOpen=false; $event.preventDefault()" class="top-nav-mobile-link" [class.is-active]="estados['emparejamientosV']">
+      <i class="fa fa-link"></i>Emparejamientos
     </a>
     <button type="button" (click)="toggleTheme(); menuOpen=false" class="top-nav-mobile-link top-nav-mobile-theme"
       [style.opacity]="isClasico ? '1' : '0.35'" [style.pointer-events]="isClasico ? 'auto' : 'none'">
@@ -137,6 +145,8 @@
     <app-canchas    *ngIf="estados['canchasV']"></app-canchas>
     <app-jueces     *ngIf="estados['juecesV']"></app-jueces>
     <app-ciudades      *ngIf="estados['ciudadesV']"></app-ciudades>
-    <app-formularios   *ngIf="estados['formulariosV']"></app-formularios>
+    <app-formularios        *ngIf="estados['formulariosV']"></app-formularios>
+    <app-emparejamiento-grupos *ngIf="estados['empGruposV']"></app-emparejamiento-grupos>
+    <app-emparejamientos *ngIf="estados['emparejamientosV']"></app-emparejamientos>
   </main>
 </div>

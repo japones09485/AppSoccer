@@ -14,17 +14,11 @@ import { environment } from "../../../environments/environment";
 })
 export class HomeComponent implements OnInit {
 
-  videoSrc:string='';
   pathIm = environment.apiURL;
-  
 
   constructor(private router: Router) {}
 
-  ngOnInit(): void {
-    const videos = ['home1.mov', 'home2.mp4', 'home3.mp4'];
-    const randomIndex = Math.floor(Math.random() * videos.length);
-      this.videoSrc = `../../../assets/home/${videos[randomIndex]}`;
-  }
+  ngOnInit(): void {}
 
   Inscribete(opcion:number) {
     if(opcion == 1){

@@ -11,6 +11,8 @@ import { CanchasComponent } from "../canchas/canchas.component";
 import { JuecesComponent } from "../jueces/jueces.component";
 import { CiudadesComponent } from "../ciudades/ciudades.component";
 import { FormulariosComponent } from "../formularios/formularios.component";
+import { EmparejamientoGruposComponent } from "../emparejamiento-grupos/emparejamiento-grupos.component";
+import { EmparejamientosComponent } from "../emparejamientos/emparejamientos.component";
 import { ThemeService } from "../../services/theme.service";
 import { environment } from "../../../environments/environment";
 
@@ -28,6 +30,8 @@ import { environment } from "../../../environments/environment";
     JuecesComponent,
     CiudadesComponent,
     FormulariosComponent,
+    EmparejamientoGruposComponent,
+    EmparejamientosComponent,
   ],
   styleUrls: ['./admin-temp.component.css']
 })
@@ -43,6 +47,8 @@ export class AdminTempComponent implements OnInit {
     juecesV: false,
     ciudadesV: false,
     formulariosV: false,
+    empGruposV: false,
+    emparejamientosV: false,
   };
   menuOpen: boolean = false;
   pathIm = environment.apiURL;

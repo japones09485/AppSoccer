@@ -48,7 +48,7 @@
       class="group bg-white rounded-[2.5rem] overflow-hidden transition-all duration-500 hover:-translate-y-4 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.5)]">
       
       <div class="relative h-48 overflow-hidden">
-        <img [src]="pathIm + torneo.img1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+        <img [src]="pathIm + torneo.img1" loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
         <div class="absolute top-4 left-4">
           <span [ngClass]="torneo.estado == 1 ? 'bg-sky-500' : 'bg-emerald-500'" 
             class="px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest text-white shadow-xl">

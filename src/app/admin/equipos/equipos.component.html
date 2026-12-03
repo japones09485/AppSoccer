@@ -61,6 +61,7 @@
                 (click)="eq.img1 && openModal(pathIm + eq.img1, eq.nombre)"
                 [attr.data-bs-toggle]="eq.img1 ? 'modal' : null"
                 [attr.data-bs-target]="eq.img1 ? '#eqFotoModal' : null"
+                loading="lazy"
                 [class.cursor-pointer]="eq.img1"
                 class="w-12 h-12 object-contain rounded-lg bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 shadow-sm p-1 hover:scale-105 hover:border-green-400 transition-all">
             </div>
@@ -169,6 +170,7 @@
                     [attr.data-bs-toggle]="eq.img1 ? 'modal' : null"
                     [attr.data-bs-target]="eq.img1 ? '#eqFotoModal' : null"
                     [class.cursor-pointer]="eq.img1"
+                    loading="lazy"
                     class="w-9 h-9 object-contain rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:scale-110 hover:border-green-400 transition-all">
                   <img *ngIf="eq.img2" [src]="pathIm + eq.img2"
                     (click)="openModal(pathIm + eq.img2, eq.nombre)"

@@ -21,6 +21,7 @@ import {
 } from '@angular/forms';
 import { environment } from '../../../../environments/environment';
 import Swal from 'sweetalert2';
+import { firstValueFrom } from 'rxjs';
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 import { NgSelectModule } from '@ng-select/ng-select';
@@ -141,8 +142,13 @@ export class InfoTComponent implements OnInit {
   calendarioPre: any;
   controlTipo1 = '';
   controlTipo2 = '';
+  emparejamientosSlots: any[] = [];
+  slot1Id: any = null;
+  slot2Id: any = null;
   nombreFaseEdit = '';
   nombreGrupoEdit = '';
+  empGruposCatalogo: any[] = [];
+  showGrupoDropdown = false;
   Ampliacion = '';
   perfilUsuario: any;
   modalVerJugador!: Modal;
@@ -177,6 +183,29 @@ export class InfoTComponent implements OnInit {
   tarjetasEq2: any;
   tabActiva: string = 'info';
   menuOpen: boolean = false;
+
+  // Modal reemplazar equipo
+  modalReemplazar = false;
+  reemplazarViejoId: number | null = null;
+  reemplazarNuevoId: number | null = null;
+
+  private get idsEnGrupo(): Set<number> {
+    const ids = new Set<number>();
+    (this.grupos || []).forEach((g: any) => {
+      (g.detalle || []).forEach((e: any) => ids.add(Number(e.id)));
+    });
+    return ids;
+  }
+
+  get equiposActivosEnTorneo(): any[] {
+    const enGrupo = this.idsEnGrupo;
+    return this.equiposTorneo.filter((e: any) => enGrupo.has(Number(e.id)));
+  }
+
+  get equiposInscritosNoActivos(): any[] {
+    const enGrupo = this.idsEnGrupo;
+    return this.equiposTorneo.filter((e: any) => e.estado === true && !enGrupo.has(Number(e.id)));
+  }
   ordinales: string[] = [
     'Primero',
     'Segundo',
@@ -450,6 +479,11 @@ export class InfoTComponent implements OnInit {
     this.Posicion1gr = null;
     this.Equipo2gr = null;
     this.Posicion2gr = null;
+    this.slot1Id = null;
+    this.slot2Id = null;
+    this.apiRest.getEmparejamientos().subscribe((r: any) => {
+      this.emparejamientosSlots = (r.emparejamientos || []).filter((s: any) => Number(s.fase) === Number(Fase) - 1);
+    });
     // Espera a que Angular actualice el DOM
     setTimeout(() => {
       const modalElement = document.getElementById('addAfase');
@@ -527,6 +561,14 @@ export class InfoTComponent implements OnInit {
   }
 
   guardarPrePartido() {
+    if (!this.slot1Id || !this.slot2Id) {
+      Swal.fire({ icon: 'warning', title: 'Faltan emparejamientos', text: 'Debe seleccionar el emparejamiento para ambos equipos.' });
+      return;
+    }
+    if (Number(this.slot1Id) === Number(this.slot2Id)) {
+      Swal.fire({ icon: 'warning', title: 'Slot duplicado', text: 'El Equipo 1 y Equipo 2 no pueden tener el mismo emparejamiento.' });
+      return;
+    }
     // Si todo está correcto, continuar con la lógica de guardado
     const prePartido = {
       tipo1Efr: this.tipo1Efr,
@@ -561,6 +603,8 @@ export class InfoTComponent implements OnInit {
             this.controlTipo2 = '';
             this.tipo1Efr = '';
             this.tipo2Efr = '';
+            this.slot1Id = null;
+            this.slot2Id = null;
             this.calendarioPre = res.calendarioPre;
           }
         });
@@ -864,8 +908,8 @@ export class InfoTComponent implements OnInit {
       if (
         this.cantidadRojasEq2 > 0 &&
         this.tarjetasRojasEq2.some((id) => !id)
-      ) {
-        errores.push('Faltan jugadores para tarjetas rojas del equipo 2.');
+                                                                                                                                                                                                                                                                                                                                      ) {
+                                                                                                                                                                                                                                                                                                                                        errores.push('Faltan jugadores para tarjetas rojas del equipo 2.');
       }
 
       if (
@@ -1245,8 +1289,15 @@ export class InfoTComponent implements OnInit {
             };
 
             this.ResultadosEq1 = equipoA;
-
             this.ResultadosEq2 = equipoB;
+
+            setTimeout(() => {
+              const modalEl = document.getElementById('modalResultadosPartido');
+              if (modalEl) {
+                const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modal.show();
+              }
+            }, 0);
           });
       });
   }
@@ -1399,6 +1450,47 @@ export class InfoTComponent implements OnInit {
     this.controlTipo2 = event.target.value;
   }
 
+  slotLabel(s: any): string {
+    if (s.tipo === 'grupo') return s.id + ' - Grupo ' + s.grupo + ' - ' + s.posicion + '°';
+    return s.id + ' - Reclas. ' + s.posicion + '°';
+  }
+
+  onSlot1Change(): void {
+    if (this.slot1Id && this.slot2Id && Number(this.slot1Id) === Number(this.slot2Id)) {
+      Swal.fire({ icon: 'warning', title: 'Slot duplicado', text: 'El Equipo 1 y Equipo 2 no pueden tener el mismo emparejamiento.' });
+      this.slot1Id = null;
+      return;
+    }
+    const s = this.emparejamientosSlots.find((e: any) => Number(e.id) === Number(this.slot1Id));
+    if (!s) return;
+    this.tipo1Efr = s.tipo === 'grupo' ? 'grupo' : 'recla';
+    this.controlTipo1 = this.tipo1Efr;
+    this.Posicion1gr = s.posicion;
+    if (s.tipo === 'grupo') {
+      this.Equipo1gr = s.grupo;
+    } else {
+      this.Equipo1gr = null;
+    }
+  }
+
+  onSlot2Change(): void {
+    if (this.slot1Id && this.slot2Id && Number(this.slot1Id) === Number(this.slot2Id)) {
+      Swal.fire({ icon: 'warning', title: 'Slot duplicado', text: 'El Equipo 1 y Equipo 2 no pueden tener el mismo emparejamiento.' });
+      this.slot2Id = null;
+      return;
+    }
+    const s = this.emparejamientosSlots.find((e: any) => Number(e.id) === Number(this.slot2Id));
+    if (!s) return;
+    this.tipo2Efr = s.tipo === 'grupo' ? 'grupo' : 'recla';
+    this.controlTipo2 = this.tipo2Efr;
+    this.Posicion2gr = s.posicion;
+    if (s.tipo === 'grupo') {
+      this.Equipo2gr = s.grupo;
+    } else {
+      this.Equipo2gr = null;
+    }
+  }
+
   nameFase(fase: number) {
     const encontrado = this.nameFases.find((f) => Number(f.fase) === fase);
 
@@ -1451,18 +1543,21 @@ export class InfoTComponent implements OnInit {
 
   editNameGrupo(grupo: any) {
     this.GrupoEditar = grupo;
-    this.mdNameGrupo = true;
-
-    // Espera a que Angular actualice el DOM
-    setTimeout(() => {
-      const modalElement = document.getElementById('NamesGrupo');
-      if (modalElement) {
-        const modal = new Modal(modalElement);
-        modal.show();
-      } else {
-        console.error('Modal element not found!');
-      }
-    }, 0);
+    this.nombreGrupoEdit = '';
+    this.showGrupoDropdown = false;
+    this.apiRest.getEmpGrupos().subscribe((r: any) => {
+      const seen = new Set<string>();
+      this.empGruposCatalogo = (r.grupos || []).filter((g: any) => {
+        if (seen.has(g.nombre)) return false;
+        seen.add(g.nombre);
+        return true;
+      });
+      this.mdNameGrupo = true;
+      setTimeout(() => {
+        const modalElement = document.getElementById('NamesGrupo');
+        if (modalElement) { new Modal(modalElement).show(); }
+      }, 0);
+    });
   }
 
   NuevoPartido(grupo: any) {
@@ -1798,60 +1893,181 @@ export class InfoTComponent implements OnInit {
 
     // DELEGADOS
     const wsDels = wb.addWorksheet('DELEGADOS');
-    wsDels.columns = [{ width: 10 }, { width: 35 }];
-    hdr(wsDels.addRow(['ID', 'NOMBRE']), 'FF4338CA');
+    wsDels.columns = [{ width: 10 }, { width: 35 }, { width: 15 }];
+    hdr(wsDels.addRow(['ID', 'NOMBRE', 'HORA']), 'FF4338CA');
     (this.Delegados || []).forEach((d: any, i: number) => {
-      const row = wsDels.addRow([Number(d.id), d.nombre || '']);
+      const row = wsDels.addRow([Number(d.id), d.nombre || '', '']);
       dat(row, i % 2 === 0);
       row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
     });
 
-    // GRUPO sheets (vacíos)
+    // EMPAREJAMIENTOS + GRUPOS CATÁLOGO
+    let todosSlots: any[] = [];
+    let todosGruposNombres: any[] = [];
+    try {
+      const [rSlots, rGrupos]: any[] = await Promise.all([
+        firstValueFrom(this.apiRest.getEmparejamientos()),
+        firstValueFrom(this.apiRest.getEmpGrupos()),
+      ]);
+      todosSlots       = rSlots.emparejamientos || [];
+      todosGruposNombres = rGrupos.grupos       || [];
+    } catch (e) {}
+    const wsEmp = wb.addWorksheet('EMPAREJAMIENTOS');
+    wsEmp.columns = [{ width: 10 }, { width: 10 }, { width: 32 }, { width: 12 }, { width: 28 }];
+    hdr(wsEmp.addRow(['ID', 'FASE', 'GRUPO', 'POSICION', 'NOMBRE']), 'FF1E293B');
+    const empHdrColors: Record<number, string> = { 1: 'FF0369A1', 2: 'FF059669', 3: 'FF7C3AED', 4: 'FFD97706', 5: 'FFBE123C' };
+    const empRowColors: Record<number, string> = { 1: 'FFE0F2FE', 2: 'FFD1FAE5', 3: 'FFEDE9FE', 4: 'FFFEF3C7', 5: 'FFFCE7F3' };
+    const empFases = [...new Set(todosSlots.map((s: any) => Number(s.fase)))].sort((a: number, b: number) => a - b);
+    empFases.forEach((f: number) => {
+      const fHdr = wsEmp.addRow([`FASE ${f}`, '', '', '']);
+      fHdr.height = 18;
+      fHdr.eachCell({ includeEmpty: true }, (c: any) => {
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: empHdrColors[f] || 'FF374151' } };
+        c.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10, name: 'Calibri' };
+        c.alignment = { vertical: 'middle', horizontal: 'left' };
+      });
+      const posNombre = ['', 'PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO', 'SEPTIMO', 'OCTAVO'];
+      todosSlots.filter((s: any) => Number(s.fase) === f).forEach((s: any) => {
+        const posLabel = posNombre[Number(s.posicion)] || `${s.posicion}°`;
+        const nombre = s.tipo === 'grupo' ? `${posLabel} GRUPO ${s.grupo}` : `${posLabel} TABLA RECLASIFICACION`;
+        const row = wsEmp.addRow([Number(s.id), Number(s.fase), s.grupo || 'Reclasificación', Number(s.posicion), nombre]);
+        row.height = 18;
+        const bg = empRowColors[f] || 'FFF3F4F6';
+        row.eachCell({ includeEmpty: true }, (c: any) => {
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
+          c.font = { size: 10, name: 'Calibri' };
+          c.alignment = { vertical: 'middle', horizontal: 'left' };
+        });
+        row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
+      });
+    });
+
+    // GRUPOS — catálogo global de grupos por fase (referencia para el usuario)
+    const grupoFaseArgb: Record<number, string> = { 1: 'FFE0F2FE', 2: 'FFD1FAE5', 3: 'FFEDE9FE', 4: 'FFFEF3C7', 5: 'FFFCE7F3', 6: 'FFFDE8E8', 7: 'FFF0FDF4' };
+    const grupoFaseHdr:  Record<number, string> = { 1: 'FF0369A1', 2: 'FF059669', 3: 'FF7C3AED', 4: 'FFD97706', 5: 'FFBE123C', 6: 'FFB45309', 7: 'FF166534' };
+    const wsGrupos = wb.addWorksheet('GRUPOS');
+    wsGrupos.columns = [{ width: 10 }, { width: 38 }, { width: 8 }];
+    hdr(wsGrupos.addRow(['ID', 'NOMBRE', 'FASE']), 'FF1E293B');
+    const fasesGN = [...new Set(todosGruposNombres.map((g: any) => Number(g.fase)))].sort((a, b) => a - b);
+    fasesGN.forEach((f: number) => {
+      const fRow = wsGrupos.addRow([`FASE ${f}`, '', '']);
+      fRow.height = 18;
+      fRow.eachCell({ includeEmpty: true }, (c: any) => {
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: grupoFaseHdr[f] || 'FF374151' } };
+        c.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10, name: 'Calibri' };
+        c.alignment = { vertical: 'middle', horizontal: 'left' };
+      });
+      todosGruposNombres.filter((g: any) => Number(g.fase) === f).forEach((g: any) => {
+        const row = wsGrupos.addRow([Number(g.id), g.nombre || '', Number(g.fase)]);
+        row.height = 18;
+        const bg = grupoFaseArgb[f] || 'FFF3F4F6';
+        row.eachCell({ includeEmpty: true }, (c: any) => {
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
+          c.font = { size: 10, name: 'Calibri' };
+          c.alignment = { vertical: 'middle', horizontal: 'left' };
+        });
+        row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(3).alignment = { horizontal: 'center', vertical: 'middle' };
+      });
+    });
+
+    // GRUPO sheets (vacíos con fórmula auto-nombre)
     for (const grupo of gruposFase1) {
       const ws = wb.addWorksheet(`GRUPO ${grupo.nombre}`);
       ws.columns = [{ width: 50 }, { width: 10 }];
       hdr(ws.addRow(['NOMBRE EQUIPO', 'ID']), 'FF059669');
-      for (let i = 0; i < 10; i++) dat(ws.addRow(['', '']), i % 2 === 0);
+      for (let i = 0; i < 10; i++) {
+        const row = ws.addRow(['', '']);
+        const rn = row.number;
+        row.getCell(1).value = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(B${rn},EQUIPOS!$B:$B,0)),"")`, result: '' };
+        row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+        dat(row, i % 2 === 0);
+      }
     }
 
-    // FASE 1 (vacía — consultar pestañas CANCHAS, JUECES, DELEGADOS para los IDs)
+    // FASE 1 — fórmulas para auto-completar nombre equipo y cancha
     const wsF1 = wb.addWorksheet('FASE 1');
     wsF1.columns = [
       { width: 13 }, { width: 32 }, { width: 16 }, { width: 16 }, { width: 15 }, { width: 32 },
-      { width: 22 }, { width: 14 }, { width: 13 }, { width: 13 }, { width: 13 },
+      { width: 22 }, { width: 14 }, { width: 13 }, { width: 28 }, { width: 18 }, { width: 20 }, { width: 13 }, { width: 13 },
     ];
     hdr(wsF1.addRow(['ID_LOCAL ★', 'NOMBRE_LOCAL', 'RESULTADO LOCAL', 'RESULTADO VISITANTE',
-      'ID_VISITANTE ★', 'NOMBRE_VISITANTE', 'FECHA (AAAA-MM-DD)', 'HORA (HH:MM)', 'ID_CANCHA', 'ID_JUEZ', 'ID_DELEGADO']), 'FFD97706');
-    for (let i = 0; i < 20; i++) dat(wsF1.addRow(['', '', 0, 0, '', '', '', '', '', '', '']), i % 2 === 0, [1, 5]);
+      'ID_VISITANTE ★', 'NOMBRE_VISITANTE', 'FECHA (AAAA-MM-DD)', 'HORA (HH:MM)', 'ID_CANCHA', 'NOMBRE CANCHA', 'GRUPO', 'CATEGORIA', 'ID_JUEZ', 'ID_DELEGADO']), 'FFD97706');
+    for (let i = 0; i < 20; i++) {
+      const r = wsF1.addRow(['', '', 0, 0, '', '', '', '', '', '', '', '', '', '']);
+      const rn = r.number;
+      r.getCell(2).value  = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(A${rn},EQUIPOS!$B:$B,0)),"")`,  result: '' };
+      r.getCell(6).value  = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(E${rn},EQUIPOS!$B:$B,0)),"")`,  result: '' };
+      r.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn},CANCHAS!$A:$B,2,FALSE),"")`, result: '' };
+      dat(r, i % 2 === 0, [1, 5]);
+    }
 
-    // FASE 2+ — formato compacto con emparejamientos pre-cargados
+    // FASE 2+ — ID EMPAREJAMIENTO → TIPO auto; ID GRUPO DESTINO → GRUPO_DESTINO auto
     const fechaBaseV = t.fecha_inicio ? String(t.fecha_inicio) : new Date().toISOString().slice(0, 10);
     const horasV = ['08:00', '10:00', '14:00', '16:00', '18:00'];
     const nCanchasV = (this.canchas || []).length;
+    const posNombresV = ['', 'PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO', 'SEPTIMO', 'OCTAVO'];
+    const nwsSlot = (s: string) => (s || '').replace(/\s+/g, ' ').trim().toUpperCase();
+    const getSlotV = (slotsF: any[], tipo: string, grupo: string | null, pos: number) =>
+      tipo === 'grupo'
+        ? slotsF.find((s: any) => s.tipo === 'grupo' && nwsSlot(s.grupo) === nwsSlot(grupo || '') && Number(s.posicion) === pos)
+        : slotsF.find((s: any) => s.tipo === 'reclasificacion' && Number(s.posicion) === pos);
     for (let fase = 2; fase <= numFases; fase++) {
       const ws = wb.addWorksheet(`FASE ${fase}`);
       ws.columns = [
-        { width: 16 }, { width: 10 }, { width: 10 }, { width: 16 },
-        { width: 16 }, { width: 12 }, { width: 12 }, { width: 22 }, { width: 22 },
+        { width: 20 }, { width: 32 }, { width: 10 }, { width: 10 }, { width: 20 }, { width: 32 },
+        { width: 16 }, { width: 12 }, { width: 12 }, { width: 28 }, { width: 18 }, { width: 30 }, { width: 22 },
       ];
-      hdr(ws.addRow(['TIPO_EQ1', 'RESULTADO', '', 'TIPO_EQ2', 'FECHA', 'HORA', 'ID CANCHA', 'GRUPO_DESTINO', 'CATEGORIA']), 'FF7C3AED');
+      hdr(ws.addRow([
+        'ID EMPAREJAMIENTO', 'TIPO_EQ1', 'RESULTADO', '', 'ID EMPAREJAMIENTO', 'TIPO_EQ2',
+        'FECHA', 'HORA', 'ID CANCHA', 'NOMBRE CANCHA', 'ID GRUPO DESTINO', 'GRUPO_DESTINO', 'CATEGORIA',
+      ]), 'FF7C3AED');
       const gruposDest = this.grupos.filter((g: any) => Number(g.fase) === fase);
       const gruposSrc  = this.grupos.filter((g: any) => Number(g.fase) === fase - 1);
+      const slotsF = todosSlots.filter((s: any) => Number(s.fase) === fase - 1);
       if (gruposDest.length > 0) {
         let pairIdx = 0, puestoRcl = 4;
         gruposDest.forEach((dest: any, i: number) => {
-          const s1 = gruposSrc[pairIdx * 2];
-          const s2 = gruposSrc[pairIdx * 2 + 1];
-          const pos1 = s1 ? (pairIdx % 4) + 1 : puestoRcl++;
-          const pos2 = s2 ? ((pairIdx + 1) % 4) + 1 : puestoRcl++;
-          const tipo1Str = s1 ? `Grupo-${s1.nombre}-${pos1}` : `RCL-${pos1}`;
-          const tipo2Str = s2 ? `Grupo-${s2.nombre}-${pos2}` : `RCL-${pos2}`;
+          const srcG1 = gruposSrc[pairIdx * 2];
+          const srcG2 = gruposSrc[pairIdx * 2 + 1];
+          const pos1 = srcG1 ? (pairIdx % 4) + 1 : puestoRcl++;
+          const pos2 = srcG2 ? ((pairIdx + 1) % 4) + 1 : puestoRcl++;
+          const slot1 = srcG1 ? getSlotV(slotsF, 'grupo', srcG1.nombre, pos1) : getSlotV(slotsF, 'reclasificacion', null, pos1);
+          const slot2 = srcG2 ? getSlotV(slotsF, 'grupo', srcG2.nombre, pos2) : getSlotV(slotsF, 'reclasificacion', null, pos2);
+          const id1 = slot1 ? Number(slot1.id) : '';
+          const id2 = slot2 ? Number(slot2.id) : '';
+          const pL1 = posNombresV[pos1] || `${pos1}°`;
+          const pL2 = posNombresV[pos2] || `${pos2}°`;
+          const tipo1Res = srcG1 ? `${pL1} GRUPO ${srcG1.nombre}` : `${pL1} TABLA RECLASIFICACION`;
+          const tipo2Res = srcG2 ? `${pL2} GRUPO ${srcG2.nombre}` : `${pL2} TABLA RECLASIFICACION`;
           pairIdx++;
-          const idCancha = nCanchasV > 0 ? Number(this.canchas[i % nCanchasV].id) : '';
-          dat(ws.addRow([tipo1Str, 0, 0, tipo2Str, fechaBaseV, horasV[i % horasV.length], idCancha, dest.nombre, categoriaNombre]), i % 2 === 0, [1, 4]);
+          const idCancha   = nCanchasV > 0 ? Number(this.canchas[i % nCanchasV].id) : '';
+          const nomCanchaRes = nCanchasV > 0 ? (this.canchas[i % nCanchasV].nombre || '') : '';
+          const gnObj = todosGruposNombres.find((g: any) =>
+            g.nombre.trim().toUpperCase() === dest.nombre.trim().toUpperCase() &&
+            Number(g.fase) === fase
+          );
+          const idGrupoDest = gnObj ? Number(gnObj.id) : '';
+          const r = ws.addRow([id1, tipo1Res, 0, 0, id2, tipo2Res, fechaBaseV, horasV[i % horasV.length], idCancha, nomCanchaRes, idGrupoDest, dest.nombre, categoriaNombre]);
+          const rn = r.number;
+          r.getCell(2).value  = { formula: `IFERROR(VLOOKUP(A${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: tipo1Res };
+          r.getCell(6).value  = { formula: `IFERROR(VLOOKUP(E${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: tipo2Res };
+          r.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn},CANCHAS!$A:$B,2,FALSE),"")`, result: nomCanchaRes };
+          r.getCell(12).value = { formula: `IFERROR(VLOOKUP(K${rn},GRUPOS!$A:$B,2,FALSE),"")`, result: dest.nombre };
+          dat(r, i % 2 === 0, [1, 5]);
         });
       } else {
-        for (let i = 0; i < 8; i++) dat(ws.addRow(['', 0, 0, '', fechaBaseV, horasV[i % horasV.length], '', '', categoriaNombre]), i % 2 === 0);
+        for (let i = 0; i < 8; i++) {
+          const r = ws.addRow(['', '', 0, 0, '', '', fechaBaseV, horasV[i % horasV.length], '', '', '', '', categoriaNombre]);
+          const rn = r.number;
+          r.getCell(2).value  = { formula: `IFERROR(VLOOKUP(A${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: '' };
+          r.getCell(6).value  = { formula: `IFERROR(VLOOKUP(E${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: '' };
+          r.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn},CANCHAS!$A:$B,2,FALSE),"")`,           result: '' };
+          r.getCell(12).value = { formula: `IFERROR(VLOOKUP(K${rn},GRUPOS!$A:$B,2,FALSE),"")`,            result: '' };
+          dat(r, i % 2 === 0);
+        }
       }
     }
 
@@ -1966,12 +2182,84 @@ export class InfoTComponent implements OnInit {
 
     // DELEGADOS
     const wsDels2 = wb.addWorksheet('DELEGADOS');
-    wsDels2.columns = [{ width: 10 }, { width: 35 }];
-    hdr(wsDels2.addRow(['ID', 'NOMBRE']), 'FF4338CA');
+    wsDels2.columns = [{ width: 10 }, { width: 35 }, { width: 15 }];
+    hdr(wsDels2.addRow(['ID', 'NOMBRE', 'HORA']), 'FF4338CA');
     (this.Delegados || []).forEach((d: any, i: number) => {
-      const row = wsDels2.addRow([Number(d.id), d.nombre || '']);
+      const row = wsDels2.addRow([Number(d.id), d.nombre || '', '']);
       dat(row, i % 2 === 0);
       row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+    });
+
+    // EMPAREJAMIENTOS + GRUPOS CATÁLOGO
+    let todosSlots2: any[] = [];
+    let todosGruposNombres2: any[] = [];
+    try {
+      const [rSlots2, rGrupos2]: any[] = await Promise.all([
+        firstValueFrom(this.apiRest.getEmparejamientos()),
+        firstValueFrom(this.apiRest.getEmpGrupos()),
+      ]);
+      todosSlots2         = rSlots2.emparejamientos || [];
+      todosGruposNombres2 = rGrupos2.grupos         || [];
+    } catch (e) {}
+    const wsEmp2 = wb.addWorksheet('EMPAREJAMIENTOS');
+    wsEmp2.columns = [{ width: 10 }, { width: 10 }, { width: 32 }, { width: 12 }, { width: 28 }];
+    hdr(wsEmp2.addRow(['ID', 'FASE', 'GRUPO', 'POSICION', 'NOMBRE']), 'FF1E293B');
+    const empHdrColors2: Record<number, string> = { 1: 'FF0369A1', 2: 'FF059669', 3: 'FF7C3AED', 4: 'FFD97706', 5: 'FFBE123C' };
+    const empRowColors2: Record<number, string> = { 1: 'FFE0F2FE', 2: 'FFD1FAE5', 3: 'FFEDE9FE', 4: 'FFFEF3C7', 5: 'FFFCE7F3' };
+    const empFases2 = [...new Set(todosSlots2.map((s: any) => Number(s.fase)))].sort((a: number, b: number) => a - b);
+    empFases2.forEach((f: number) => {
+      const fHdr2 = wsEmp2.addRow([`FASE ${f}`, '', '', '']);
+      fHdr2.height = 18;
+      fHdr2.eachCell({ includeEmpty: true }, (c: any) => {
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: empHdrColors2[f] || 'FF374151' } };
+        c.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10, name: 'Calibri' };
+        c.alignment = { vertical: 'middle', horizontal: 'left' };
+      });
+      const posNombre2 = ['', 'PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO', 'SEPTIMO', 'OCTAVO'];
+      todosSlots2.filter((s: any) => Number(s.fase) === f).forEach((s: any) => {
+        const posLabel2 = posNombre2[Number(s.posicion)] || `${s.posicion}°`;
+        const nombre2 = s.tipo === 'grupo' ? `${posLabel2} GRUPO ${s.grupo}` : `${posLabel2} TABLA RECLASIFICACION`;
+        const row = wsEmp2.addRow([Number(s.id), Number(s.fase), s.grupo || 'Reclasificación', Number(s.posicion), nombre2]);
+        row.height = 18;
+        const bg2 = empRowColors2[f] || 'FFF3F4F6';
+        row.eachCell({ includeEmpty: true }, (c: any) => {
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg2 } };
+          c.font = { size: 10, name: 'Calibri' };
+          c.alignment = { vertical: 'middle', horizontal: 'left' };
+        });
+        row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(4).alignment = { horizontal: 'center', vertical: 'middle' };
+      });
+    });
+
+    // GRUPOS — catálogo global de grupos por fase (referencia)
+    const grupoFaseArgb2: Record<number, string> = { 1: 'FFE0F2FE', 2: 'FFD1FAE5', 3: 'FFEDE9FE', 4: 'FFFEF3C7', 5: 'FFFCE7F3', 6: 'FFFDE8E8', 7: 'FFF0FDF4' };
+    const grupoFaseHdr2:  Record<number, string> = { 1: 'FF0369A1', 2: 'FF059669', 3: 'FF7C3AED', 4: 'FFD97706', 5: 'FFBE123C', 6: 'FFB45309', 7: 'FF166534' };
+    const wsGrupos2 = wb.addWorksheet('GRUPOS');
+    wsGrupos2.columns = [{ width: 10 }, { width: 38 }, { width: 8 }];
+    hdr(wsGrupos2.addRow(['ID', 'NOMBRE', 'FASE']), 'FF1E293B');
+    const fasesGN2 = [...new Set(todosGruposNombres2.map((g: any) => Number(g.fase)))].sort((a, b) => a - b);
+    fasesGN2.forEach((f: number) => {
+      const fRow2 = wsGrupos2.addRow([`FASE ${f}`, '', '']);
+      fRow2.height = 18;
+      fRow2.eachCell({ includeEmpty: true }, (c: any) => {
+        c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: grupoFaseHdr2[f] || 'FF374151' } };
+        c.font = { bold: true, color: { argb: 'FFFFFFFF' }, size: 10, name: 'Calibri' };
+        c.alignment = { vertical: 'middle', horizontal: 'left' };
+      });
+      todosGruposNombres2.filter((g: any) => Number(g.fase) === f).forEach((g: any) => {
+        const row = wsGrupos2.addRow([Number(g.id), g.nombre || '', Number(g.fase)]);
+        row.height = 18;
+        const bg = grupoFaseArgb2[f] || 'FFF3F4F6';
+        row.eachCell({ includeEmpty: true }, (c: any) => {
+          c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: bg } };
+          c.font = { size: 10, name: 'Calibri' };
+          c.alignment = { vertical: 'middle', horizontal: 'left' };
+        });
+        row.getCell(1).alignment = { horizontal: 'center', vertical: 'middle' };
+        row.getCell(3).alignment = { horizontal: 'center', vertical: 'middle' };
+      });
     });
 
     // GRUPO sheets con equipos distribuidos al azar
@@ -1983,8 +2271,10 @@ export class InfoTComponent implements OnInit {
       hdr(ws.addRow(['NOMBRE EQUIPO', 'ID']), 'FF059669');
       teamsSel.forEach((eq: any, i: number) => {
         const row = ws.addRow([eq.nombre || '', Number(eq.id)]);
-        dat(row, i % 2 === 0);
+        const rn = row.number;
+        row.getCell(1).value = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(B${rn},EQUIPOS!$B:$B,0)),"")`, result: eq.nombre || '' };
         row.getCell(2).alignment = { horizontal: 'center', vertical: 'middle' };
+        dat(row, i % 2 === 0);
       });
     }
 
@@ -1992,10 +2282,10 @@ export class InfoTComponent implements OnInit {
     const wsF1 = wb.addWorksheet('FASE 1');
     wsF1.columns = [
       { width: 13 }, { width: 32 }, { width: 16 }, { width: 16 }, { width: 15 }, { width: 32 },
-      { width: 22 }, { width: 14 }, { width: 13 }, { width: 13 }, { width: 13 },
+      { width: 22 }, { width: 14 }, { width: 13 }, { width: 28 }, { width: 18 }, { width: 20 }, { width: 13 }, { width: 13 },
     ];
     hdr(wsF1.addRow(['ID_LOCAL ★', 'NOMBRE_LOCAL', 'RESULTADO LOCAL', 'RESULTADO VISITANTE',
-      'ID_VISITANTE ★', 'NOMBRE_VISITANTE', 'FECHA (AAAA-MM-DD)', 'HORA (HH:MM)', 'ID_CANCHA', 'ID_JUEZ', 'ID_DELEGADO']), 'FFD97706');
+      'ID_VISITANTE ★', 'NOMBRE_VISITANTE', 'FECHA (AAAA-MM-DD)', 'HORA (HH:MM)', 'ID_CANCHA', 'NOMBRE CANCHA', 'GRUPO', 'CATEGORIA', 'ID_JUEZ', 'ID_DELEGADO']), 'FFD97706');
     const horas = ['08:00', '10:00', '14:00', '16:00', '18:00'];
     const fechaBase = t.fecha_inicio ? String(t.fecha_inicio) : new Date().toISOString().slice(0, 10);
     const nCanchas = (this.canchas || []).length;
@@ -2004,54 +2294,134 @@ export class InfoTComponent implements OnInit {
     let f1Idx = 0;
     for (let gi = 0; gi < gruposFase1.length; gi++) {
       const teamsSel = equiposMezclados.filter((_: any, idx: number) => idx % nGrupos === gi);
+      const grupoNombre = gruposFase1[gi]?.nombre || '';
       for (let a = 0; a < teamsSel.length; a++) {
         for (let b = a + 1; b < teamsSel.length; b++) {
           const idCancha = nCanchas > 0 ? Number(this.canchas[f1Idx % nCanchas].id) : '';
           const idJuez   = nJueces  > 0 ? Number(this.jueces[f1Idx % nJueces].id)   : '';
           const idDel    = nDels    > 0 ? Number(this.Delegados[f1Idx % nDels].id)   : '';
+          const nombreCancha = nCanchas > 0 ? (this.canchas[f1Idx % nCanchas].nombre || '') : '';
           const row = wsF1.addRow([
             Number(teamsSel[a].id), teamsSel[a].nombre || '',
             0, 0,
             Number(teamsSel[b].id), teamsSel[b].nombre || '',
             fechaBase, horas[f1Idx % horas.length],
-            idCancha, idJuez, idDel,
+            idCancha, nombreCancha, grupoNombre, categoriaNombre, idJuez, idDel,
           ]);
+          const rn1 = row.number;
+          row.getCell(2).value  = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(A${rn1},EQUIPOS!$B:$B,0)),"")`, result: teamsSel[a].nombre || '' };
+          row.getCell(6).value  = { formula: `IFERROR(INDEX(EQUIPOS!$A:$A,MATCH(E${rn1},EQUIPOS!$B:$B,0)),"")`, result: teamsSel[b].nombre || '' };
+          row.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn1},CANCHAS!$A:$B,2,FALSE),"")`, result: nombreCancha };
           dat(row, f1Idx % 2 === 0, [1, 5]);
           f1Idx++;
         }
       }
     }
 
-    // FASE 2+ con formato compacto (Grupo-A-1 / RCL-4)
+    // FASE 2+ — ID EMPAREJAMIENTO → TIPO auto; ID GRUPO DESTINO → GRUPO_DESTINO auto
+    const posNombresL = ['', 'PRIMERO', 'SEGUNDO', 'TERCERO', 'CUARTO', 'QUINTO', 'SEXTO', 'SEPTIMO', 'OCTAVO'];
+    const nwsSlotL = (s: string) => (s || '').replace(/\s+/g, ' ').trim().toUpperCase();
+    const getSlotL = (slotsF: any[], tipo: string, grupo: string | null, pos: number) =>
+      tipo === 'grupo'
+        ? slotsF.find((s: any) => s.tipo === 'grupo' && nwsSlotL(s.grupo) === nwsSlotL(grupo || '') && Number(s.posicion) === pos)
+        : slotsF.find((s: any) => s.tipo === 'reclasificacion' && Number(s.posicion) === pos);
     for (let fase = 2; fase <= numFases; fase++) {
       const ws = wb.addWorksheet(`FASE ${fase}`);
       ws.columns = [
-        { width: 16 }, { width: 10 }, { width: 10 }, { width: 16 },
-        { width: 16 }, { width: 12 }, { width: 12 }, { width: 22 }, { width: 22 },
+        { width: 20 }, { width: 32 }, { width: 10 }, { width: 10 }, { width: 20 }, { width: 32 },
+        { width: 16 }, { width: 12 }, { width: 12 }, { width: 28 }, { width: 18 }, { width: 30 }, { width: 22 },
       ];
-      hdr(ws.addRow(['TIPO_EQ1', 'RESULTADO', '', 'TIPO_EQ2', 'FECHA', 'HORA', 'ID CANCHA', 'GRUPO_DESTINO', 'CATEGORIA']), 'FF7C3AED');
+      hdr(ws.addRow([
+        'ID EMPAREJAMIENTO', 'TIPO_EQ1', 'RESULTADO', '', 'ID EMPAREJAMIENTO', 'TIPO_EQ2',
+        'FECHA', 'HORA', 'ID CANCHA', 'NOMBRE CANCHA', 'ID GRUPO DESTINO', 'GRUPO_DESTINO', 'CATEGORIA',
+      ]), 'FF7C3AED');
       const gruposDest = this.grupos.filter((g: any) => Number(g.fase) === fase);
       const gruposSrc  = this.grupos.filter((g: any) => Number(g.fase) === fase - 1);
+      const slotsFL = todosSlots2.filter((s: any) => Number(s.fase) === fase - 1);
       if (gruposDest.length > 0) {
         let pairIdx = 0, puestoRcl = 4;
         gruposDest.forEach((dest: any, i: number) => {
-          const s1 = gruposSrc[pairIdx * 2];
-          const s2 = gruposSrc[pairIdx * 2 + 1];
-          const pos1 = s1 ? (pairIdx % 4) + 1 : puestoRcl++;
-          const pos2 = s2 ? ((pairIdx + 1) % 4) + 1 : puestoRcl++;
-          const tipo1Str = s1 ? `Grupo-${s1.nombre}-${pos1}` : `RCL-${pos1}`;
-          const tipo2Str = s2 ? `Grupo-${s2.nombre}-${pos2}` : `RCL-${pos2}`;
+          const srcG1 = gruposSrc[pairIdx * 2];
+          const srcG2 = gruposSrc[pairIdx * 2 + 1];
+          const pos1 = srcG1 ? (pairIdx % 4) + 1 : puestoRcl++;
+          const pos2 = srcG2 ? ((pairIdx + 1) % 4) + 1 : puestoRcl++;
+          const slot1 = srcG1 ? getSlotL(slotsFL, 'grupo', srcG1.nombre, pos1) : getSlotL(slotsFL, 'reclasificacion', null, pos1);
+          const slot2 = srcG2 ? getSlotL(slotsFL, 'grupo', srcG2.nombre, pos2) : getSlotL(slotsFL, 'reclasificacion', null, pos2);
+          const id1 = slot1 ? Number(slot1.id) : '';
+          const id2 = slot2 ? Number(slot2.id) : '';
+          const pLL1 = posNombresL[pos1] || `${pos1}°`;
+          const pLL2 = posNombresL[pos2] || `${pos2}°`;
+          const tipo1Res = srcG1 ? `${pLL1} GRUPO ${srcG1.nombre}` : `${pLL1} TABLA RECLASIFICACION`;
+          const tipo2Res = srcG2 ? `${pLL2} GRUPO ${srcG2.nombre}` : `${pLL2} TABLA RECLASIFICACION`;
           pairIdx++;
-          const idCancha = nCanchas > 0 ? Number(this.canchas[i % nCanchas].id) : '';
-          dat(ws.addRow([tipo1Str, 0, 0, tipo2Str, fechaBase, horas[i % horas.length], idCancha, dest.nombre, categoriaNombre]), i % 2 === 0, [1, 4]);
+          const idCancha    = nCanchas > 0 ? Number(this.canchas[i % nCanchas].id) : '';
+          const nomCanchaRes = nCanchas > 0 ? (this.canchas[i % nCanchas].nombre || '') : '';
+          const gnObj2 = todosGruposNombres2.find((g: any) =>
+            g.nombre.trim().toUpperCase() === dest.nombre.trim().toUpperCase() &&
+            Number(g.fase) === fase
+          );
+          const idGrupoDest2 = gnObj2 ? Number(gnObj2.id) : '';
+          const r = ws.addRow([id1, tipo1Res, 0, 0, id2, tipo2Res, fechaBase, horas[i % horas.length], idCancha, nomCanchaRes, idGrupoDest2, dest.nombre, categoriaNombre]);
+          const rn = r.number;
+          r.getCell(2).value  = { formula: `IFERROR(VLOOKUP(A${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: tipo1Res };
+          r.getCell(6).value  = { formula: `IFERROR(VLOOKUP(E${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: tipo2Res };
+          r.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn},CANCHAS!$A:$B,2,FALSE),"")`, result: nomCanchaRes };
+          r.getCell(12).value = { formula: `IFERROR(VLOOKUP(K${rn},GRUPOS!$A:$B,2,FALSE),"")`, result: dest.nombre };
+          dat(r, i % 2 === 0, [1, 5]);
         });
       } else {
-        for (let i = 0; i < 8; i++) dat(ws.addRow(['', 0, 0, '', fechaBase, horas[i % horas.length], '', '', categoriaNombre]), i % 2 === 0);
+        for (let i = 0; i < 8; i++) {
+          const r = ws.addRow(['', '', 0, 0, '', '', fechaBase, horas[i % horas.length], '', '', '', '', categoriaNombre]);
+          const rn = r.number;
+          r.getCell(2).value  = { formula: `IFERROR(VLOOKUP(A${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: '' };
+          r.getCell(6).value  = { formula: `IFERROR(VLOOKUP(E${rn},EMPAREJAMIENTOS!$A:$E,5,FALSE),"")`,  result: '' };
+          r.getCell(10).value = { formula: `IFERROR(VLOOKUP(I${rn},CANCHAS!$A:$B,2,FALSE),"")`,           result: '' };
+          r.getCell(12).value = { formula: `IFERROR(VLOOKUP(K${rn},GRUPOS!$A:$B,2,FALSE),"")`,            result: '' };
+          dat(r, i % 2 === 0);
+        }
       }
     }
 
     const buffer = await wb.xlsx.writeBuffer();
     saveAs(new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), `Ejemplo_${nombreTorneo}.xlsx`);
+  }
+
+  confirmarReemplazarEquipo() {
+    if (!this.reemplazarViejoId || !this.reemplazarNuevoId) {
+      Swal.fire('Faltan datos', 'Seleccioná ambos equipos.', 'warning');
+      return;
+    }
+    if (this.reemplazarViejoId === this.reemplazarNuevoId) {
+      Swal.fire('Error', 'El equipo nuevo debe ser diferente al equipo a reemplazar.', 'warning');
+      return;
+    }
+    const viejoNombre = this.equiposTorneo.find((e: any) => Number(e.id) === this.reemplazarViejoId)?.nombre || `ID ${this.reemplazarViejoId}`;
+    const nuevoNombre = this.equiposTorneo.find((e: any) => Number(e.id) === this.reemplazarNuevoId)?.nombre || `ID ${this.reemplazarNuevoId}`;
+    Swal.fire({
+      title: '¿Confirmar reemplazo?',
+      html: `Se reemplazará <strong>${viejoNombre}</strong> por <strong>${nuevoNombre}</strong> en toda la programación del torneo.<br><br>Esta acción no se puede deshacer.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, reemplazar',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#dc2626',
+    }).then((result) => {
+      if (!result.isConfirmed) return;
+      this.apiRest.reemplazarEquipo(this.idTorneo, this.reemplazarViejoId!, this.reemplazarNuevoId!).subscribe({
+        next: (res: any) => {
+          if (res.success) {
+            Swal.fire('Listo', res.msj, 'success');
+            this.modalReemplazar = false;
+            this.reemplazarViejoId = null;
+            this.reemplazarNuevoId = null;
+            this.cargarDatos();
+          } else {
+            Swal.fire('Error', res.msj, 'error');
+          }
+        },
+        error: () => Swal.fire('Error', 'No se pudo conectar con el servidor.', 'error'),
+      });
+    });
   }
 
   cargarGruposDesdeExcel(event: Event) {
@@ -2065,11 +2435,12 @@ export class InfoTComponent implements OnInit {
     );
 
     // Mapa nombre-grupo → id, por fase
+    const nwsKey = (s: string) => String(s).replace(/\s+/g, ' ').trim().toUpperCase();
     const gruposPorFase = (fase: number) =>
       new Map<string, number>(
         this.grupos
           .filter((g: any) => Number(g.fase) === fase)
-          .map((g: any) => [String(g.nombre).toUpperCase(), Number(g.id)])
+          .map((g: any) => [nwsKey(g.nombre), Number(g.id)])
       );
 
     const parseTipo = (val: string): 'grupo' | 'recla' | null => {
@@ -2094,20 +2465,43 @@ export class InfoTComponent implements OnInit {
     };
 
     const parseTipoCompacto = (val: string): { tipo: 'grupo' | 'recla'; grupo: string; pos: number } | null => {
-      const parts = val.trim().split('-');
+      const str = val.trim();
+
+      // Formato compacto legado: "Grupo-A-1" o "RCL-4"
+      const parts = str.split('-');
       if (parts.length === 3) {
         const tipo = parseTipo(parts[0]);
-        if (!tipo) return null;
-        const grupo = parts[1].toUpperCase();
-        const pos = parseInt(parts[2]);
-        if (isNaN(pos) || pos < 1) return null;
-        return { tipo, grupo, pos };
+        if (tipo) {
+          const grupo = parts[1].toUpperCase();
+          const pos = parseInt(parts[2]);
+          if (!isNaN(pos) && pos >= 1) return { tipo, grupo, pos };
+        }
       }
       if (parts.length === 2 && parts[0].trim().toUpperCase() === 'RCL') {
         const pos = parseInt(parts[1]);
-        if (isNaN(pos) || pos < 1) return null;
-        return { tipo: 'recla', grupo: 'RCL', pos };
+        if (!isNaN(pos) && pos >= 1) return { tipo: 'recla', grupo: 'RCL', pos };
       }
+
+      // Formato palabra: "PRIMERO GRUPO COPA ORO" / "SEPTIMO TABLA RECLASIFICACION" / "9° TABLA RECLASIFICACION"
+      const posMap: Record<string, number> = {
+        PRIMERO: 1, SEGUNDO: 2, TERCERO: 3, CUARTO: 4,
+        QUINTO: 5, SEXTO: 6, SEPTIMO: 7, SÉPTIMO: 7, OCTAVO: 8,
+      };
+      const up = str.toUpperCase();
+      const rclM = up.match(/^([^\s]+)\s+TABLA\s+RECLASIFICACI[OÓ]N/);
+      if (rclM) {
+        const tk = rclM[1].replace('°', '');
+        const pos = posMap[tk] !== undefined ? posMap[tk] : parseInt(tk);
+        if (!isNaN(pos) && pos >= 1) return { tipo: 'recla', grupo: 'RCL', pos };
+      }
+      const grpM = up.match(/^([^\s]+)\s+GRUPO\s+(.+)$/);
+      if (grpM) {
+        const tk = grpM[1].replace('°', '');
+        const pos = posMap[tk] !== undefined ? posMap[tk] : parseInt(tk);
+        const grupo = grpM[2].replace(/\s+/g, ' ').trim();
+        if (!isNaN(pos) && pos >= 1 && grupo) return { tipo: 'grupo', grupo, pos };
+      }
+
       return null;
     };
 
@@ -2122,6 +2516,8 @@ export class InfoTComponent implements OnInit {
       fecha?: string;
       hora?: string;
       cancha?: string;
+      slotId1?: number;
+      slotId2?: number;
     };
 
     type ProgPartido = {
@@ -2134,6 +2530,7 @@ export class InfoTComponent implements OnInit {
       cancha: string;
       juez: string;
       delegado: string;
+      grupo: string;
     };
 
     const reader = new FileReader();
@@ -2191,11 +2588,52 @@ export class InfoTComponent implements OnInit {
       const errores: string[] = [];
       const idsUsados = new Set<number>();
 
+      // Pre-pass 1: equipo→grupo map (GRUPO sheets may appear after FASE 1)
+      // "GRUPO A" / "GRUPO B" etc. — NOT the catalog sheet "GRUPOS"
+      const equipoAGrupo = new Map<number, string>();
+      for (const sn of wb.SheetNames) {
+        const up = sn.toUpperCase().trim();
+        if (!/^GRUPO\s+/.test(up)) continue;
+        const wsG = wb.Sheets[sn];
+        const rowsG = XLSX.utils.sheet_to_json(wsG, { header: 1 }) as any[][];
+        const hdrG = rowsG.find((r) => r.some((c) => String(c).toUpperCase() === 'ID'));
+        if (!hdrG) continue;
+        const idColG = hdrG.findIndex((c: any) => String(c).toUpperCase() === 'ID');
+        const hdrIdxG = rowsG.indexOf(hdrG);
+        for (let ri = hdrIdxG + 1; ri < rowsG.length; ri++) {
+          const idV = rowsG[ri][idColG];
+          const idN = Number(idV);
+          if (!isNaN(idN) && idN > 0) equipoAGrupo.set(idN, sn);
+        }
+      }
+
+      // Pre-pass 2: collect GRUPO_DESTINO values per FASE (used as srcSet for FASE N+1)
+      const faseDestGroups = new Map<number, Set<string>>();
+      for (const sn of wb.SheetNames) {
+        const up = sn.toUpperCase().trim();
+        const fm = up.match(/^FASE\s+(\d+)$/);
+        if (!fm) continue;
+        const nf = parseInt(fm[1]);
+        const wsF = wb.Sheets[sn];
+        const rowsF = XLSX.utils.sheet_to_json(wsF, { header: 1 }) as any[][];
+        const hdrF = rowsF.find((r: any[]) => r.some((c: any) => /GRUPO_DESTINO/i.test(String(c))));
+        if (!hdrF) continue;
+        const iDF = (hdrF as any[]).findIndex((c: any) => String(c).toUpperCase().trim() === 'GRUPO_DESTINO');
+        if (iDF < 0) continue;
+        const hdrIdxF = rowsF.indexOf(hdrF);
+        const destSet = new Set<string>();
+        for (let ri = hdrIdxF + 1; ri < rowsF.length; ri++) {
+          const v = String((rowsF[ri] as any[])[iDF] ?? '').replace(/[\r\n]+/g, ' ').trim();
+          if (v) destSet.add(nwsKey(v));
+        }
+        faseDestGroups.set(nf, destSet);
+      }
+
       for (const sheetName of wb.SheetNames) {
         const upper = sheetName.toUpperCase().trim();
 
-        // ── GRUPO sheets ────────────────────────────────────────────────────────
-        if (upper.startsWith('GRUPO')) {
+        // ── GRUPO sheets ("GRUPO A", "GRUPO B"... — NOT the catalog "GRUPOS") ───
+        if (/^GRUPO\s+/.test(upper)) {
           const ws = wb.Sheets[sheetName];
           const rows = XLSX.utils.sheet_to_json(ws, { header: 1 }) as any[][];
           const headerRow = rows.find((r) => r.some((c) => String(c).toUpperCase() === 'ID'));
@@ -2249,10 +2687,17 @@ export class InfoTComponent implements OnInit {
           const colIdx = (name: string) =>
             headerRow.findIndex((c) => String(c).toUpperCase().trim() === name);
 
-          const destMap = gruposPorFase(numFase);
-          const srcMap  = gruposPorFase(numFase - 1);
-          const srcNames = [...srcMap.keys()].join(', ');
-          const destNames = [...destMap.keys()].join(', ');
+          // Build srcSet from Excel itself — Fase 2 sources come from GRUPO sheets,
+          // Fase N>2 sources come from GRUPO_DESTINO values of the previous FASE sheet.
+          let srcSet: Set<string>;
+          if (numFase === 2) {
+            srcSet = new Set<string>(
+              grupos.map(g => g.nombre.toUpperCase().replace(/^GRUPO\s+/, '').trim())
+            );
+          } else {
+            srcSet = faseDestGroups.get(numFase - 1) ?? new Set<string>();
+          }
+          const srcNames = [...srcSet].join(', ');
 
           const prePartidos: PrePartido[] = [];
 
@@ -2260,13 +2705,20 @@ export class InfoTComponent implements OnInit {
           const isNewFmt = colIdx('GRUPO_EQ1') === -1;
 
           if (isNewFmt) {
-            // ── Formato nuevo: TIPO_EQ1 | RESULTADO | (vacío) | TIPO_EQ2 | FECHA | HORA | ID CANCHA | GRUPO_DESTINO | CATEGORIA
+            // ── Formato nuevo: ID EMPAREJAMIENTO | TIPO_EQ1 | RESULTADO | | ID EMPAREJAMIENTO | TIPO_EQ2 | FECHA | HORA | ID CANCHA | NOMBRE CANCHA | GRUPO_DESTINO | CATEGORIA
             const iTipo1  = colIdx('TIPO_EQ1');
             const iTipo2  = colIdx('TIPO_EQ2');
             const iFecha  = colIdx('FECHA');
             const iHora   = colIdx('HORA');
             const iCancha = headerRow.findIndex((c: any) => /ID[\s_]?CANCHA/i.test(String(c).trim()));
             const iDest   = colIdx('GRUPO_DESTINO');
+            // Collect both "ID EMPAREJAMIENTO" column positions (slot IDs for EQ1 and EQ2)
+            const iEmpAll = (headerRow as any[]).reduce((acc: number[], c: any, idx: number) => {
+              if (/ID\s+EMPAREJAMIENTO/i.test(String(c).trim())) acc.push(idx);
+              return acc;
+            }, []);
+            const iSlot1 = iEmpAll[0] ?? -1;
+            const iSlot2 = iEmpAll[1] ?? -1;
 
             const missingNew = ['TIPO_EQ1', 'TIPO_EQ2', 'GRUPO_DESTINO']
               .filter((n, i) => [iTipo1, iTipo2, iDest][i] === -1);
@@ -2289,35 +2741,44 @@ export class InfoTComponent implements OnInit {
               const p2 = tipo2Raw ? parseTipoCompacto(tipo2Raw) : null;
 
               if (!p1) {
-                errores.push(`Hoja "${sheetName}" fila ${i + 1}: TIPO_EQ1 "${tipo1Raw}" no válido. Use "Grupo-A-1" o "RCL-4".`); rowOk = false;
-              } else if (p1.tipo === 'grupo' && !srcMap.has(p1.grupo)) {
+                errores.push(`Hoja "${sheetName}" fila ${i + 1}: TIPO_EQ1 "${tipo1Raw}" no válido. Use "PRIMERO GRUPO A" o "QUINTO TABLA RECLASIFICACION".`); rowOk = false;
+              } else if (p1.tipo === 'grupo' && srcSet.size > 0 && !srcSet.has(nwsKey(p1.grupo))) {
                 errores.push(`Hoja "${sheetName}" fila ${i + 1}: Grupo "${p1.grupo}" no existe en Fase ${numFase - 1}. Válidos: ${srcNames}.`); rowOk = false;
               }
 
               if (!p2) {
-                errores.push(`Hoja "${sheetName}" fila ${i + 1}: TIPO_EQ2 "${tipo2Raw}" no válido. Use "Grupo-A-1" o "RCL-4".`); rowOk = false;
-              } else if (p2.tipo === 'grupo' && !srcMap.has(p2.grupo)) {
+                errores.push(`Hoja "${sheetName}" fila ${i + 1}: TIPO_EQ2 "${tipo2Raw}" no válido. Use "PRIMERO GRUPO A" o "QUINTO TABLA RECLASIFICACION".`); rowOk = false;
+              } else if (p2.tipo === 'grupo' && srcSet.size > 0 && !srcSet.has(nwsKey(p2.grupo))) {
                 errores.push(`Hoja "${sheetName}" fila ${i + 1}: Grupo "${p2.grupo}" no existe en Fase ${numFase - 1}. Válidos: ${srcNames}.`); rowOk = false;
               }
 
               if (!destRaw) {
                 errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_DESTINO está vacío.`); rowOk = false;
-              } else if (!destMap.has(destRaw.toUpperCase())) {
-                errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_DESTINO "${destRaw}" no válido para Fase ${numFase}. Válidos: ${destNames}.`); rowOk = false;
+              }
+
+              const fechaV = iFecha >= 0 ? excelFecha(row[iFecha]) : undefined;
+              const horaV  = iHora  >= 0 ? excelHora(row[iHora])  : undefined;
+              if (fechaV && !/^\d{4}-\d{2}-\d{2}$/.test(fechaV)) {
+                errores.push(`Hoja "${sheetName}" fila ${i + 1}: FECHA "${row[iFecha]}" no tiene formato válido (AAAA-MM-DD).`); rowOk = false;
+              }
+              if (horaV && !/^\d{2}:\d{2}$/.test(horaV)) {
+                errores.push(`Hoja "${sheetName}" fila ${i + 1}: HORA "${row[iHora]}" no tiene formato válido (HH:MM).`); rowOk = false;
               }
 
               if (rowOk && p1 && p2) {
                 prePartidos.push({
-                  grupoDestino: destRaw,
+                  grupoDestino: nwsKey(destRaw),
                   tipoEq1: p1.tipo,
                   grupoEq1: p1.grupo,
                   posEq1: p1.pos,
                   tipoEq2: p2.tipo,
                   grupoEq2: p2.grupo,
                   posEq2: p2.pos,
-                  fecha:  iFecha  >= 0 ? excelFecha(row[iFecha])            : undefined,
-                  hora:   iHora   >= 0 ? excelHora(row[iHora])              : undefined,
-                  cancha: iCancha >= 0 ? (String(row[iCancha] ?? '').trim() || undefined) : undefined,
+                  fecha:   fechaV,
+                  hora:    horaV,
+                  cancha:  iCancha >= 0 ? (String(row[iCancha] ?? '').trim() || undefined) : undefined,
+                  slotId1: iSlot1  >= 0 ? (Number(row[iSlot1]) || undefined) : undefined,
+                  slotId2: iSlot2  >= 0 ? (Number(row[iSlot2]) || undefined) : undefined,
                 });
               }
             }
@@ -2355,8 +2816,6 @@ export class InfoTComponent implements OnInit {
 
               if (!destRaw) {
                 errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_DESTINO está vacío.`); rowOk = false;
-              } else if (!destMap.has(destRaw.toUpperCase())) {
-                errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_DESTINO "${destRaw}" no es válido para Fase ${numFase}. Válidos: ${destNames}.`); rowOk = false;
               }
 
               const tipo1 = parseTipo(tipo1Raw);
@@ -2370,7 +2829,7 @@ export class InfoTComponent implements OnInit {
               }
 
               if (tipo1) {
-                if (tipo1 === 'grupo' && !srcMap.has(grp1Raw.toUpperCase())) {
+                if (tipo1 === 'grupo' && srcSet.size > 0 && !srcSet.has(nwsKey(grp1Raw))) {
                   errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_EQ1 "${grp1Raw}" no es un grupo de Fase ${numFase - 1}. Válidos: ${srcNames}.`); rowOk = false;
                 } else if (tipo1 === 'recla' && grp1Raw.toUpperCase() !== 'RCL') {
                   errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_EQ1 debe ser "RCL" cuando TIPO_EQ1 es Reclasificacion.`); rowOk = false;
@@ -2383,7 +2842,7 @@ export class InfoTComponent implements OnInit {
               }
 
               if (tipo2) {
-                if (tipo2 === 'grupo' && !srcMap.has(grp2Raw.toUpperCase())) {
+                if (tipo2 === 'grupo' && srcSet.size > 0 && !srcSet.has(nwsKey(grp2Raw))) {
                   errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_EQ2 "${grp2Raw}" no es un grupo de Fase ${numFase - 1}. Válidos: ${srcNames}.`); rowOk = false;
                 } else if (tipo2 === 'recla' && grp2Raw.toUpperCase() !== 'RCL') {
                   errores.push(`Hoja "${sheetName}" fila ${i + 1}: GRUPO_EQ2 debe ser "RCL" cuando TIPO_EQ2 es Reclasificacion.`); rowOk = false;
@@ -2423,21 +2882,24 @@ export class InfoTComponent implements OnInit {
             r.some((c) => /ID_LOCAL|ID_VISITANTE/i.test(String(c)))
           );
           if (!headerRow) {
-            errores.push(`Hoja "FASE 1": no se encontró la fila de encabezados (ID_LOCAL, NOMBRE_LOCAL, ID_VISITANTE, NOMBRE_VISITANTE, FECHA, HORA, ID_CANCHA, ID_JUEZ, ID_DELEGADO).`);
+            errores.push(`Hoja "FASE 1": no se encontró la fila de encabezados (ID_LOCAL ★, ID_VISITANTE ★, FECHA, HORA, ID_CANCHA, GRUPO, ID_JUEZ, ID_DELEGADO).`);
           } else {
             const headerRowIdx = rows.indexOf(headerRow);
             const normalizeH = (c: any) => String(c).toUpperCase().trim().replace(/[^A-Z0-9_]/g, '');
             const colIdx = (name: string) =>
               headerRow.findIndex((c) => normalizeH(c).startsWith(name));
-            const iIdLocal      = colIdx('ID_LOCAL');
-            const iNomLocal     = colIdx('NOMBRE_LOCAL');
-            const iIdVis        = colIdx('ID_VISITANTE');
-            const iNomVis       = colIdx('NOMBRE_VISITANTE');
-            const iFecha        = colIdx('FECHA');
-            const iHora         = colIdx('HORA');
+            const iIdLocal  = colIdx('ID_LOCAL');
+            const iNomLocal = colIdx('NOMBRE_LOCAL');
+            const iIdVis    = colIdx('ID_VISITANTE');
+            const iNomVis   = colIdx('NOMBRE_VISITANTE');
+            const iFecha    = colIdx('FECHA');
+            const iHora     = colIdx('HORA');
             const iCancha   = colIdx('ID_CANCHA') >= 0 ? colIdx('ID_CANCHA') : colIdx('CANCHA');
             const iJuez     = colIdx('ID_JUEZ')   >= 0 ? colIdx('ID_JUEZ')   : colIdx('JUEZ');
             const iDelegado = colIdx('ID_DELEGADO') >= 0 ? colIdx('ID_DELEGADO') : colIdx('DELEGADO');
+            const iGrupo    = colIdx('GRUPO');
+
+            const f1Vistas = new Set<string>();
 
             for (let i = headerRowIdx + 1; i < rows.length; i++) {
               const row = rows[i];
@@ -2456,6 +2918,10 @@ export class InfoTComponent implements OnInit {
                 errores.push(`Hoja "FASE 1" fila ${i + 1}: ID_VISITANTE "${idVisRaw}" no es un número válido.`);
                 continue;
               }
+              if (idLocal === idVis) {
+                errores.push(`Hoja "FASE 1" fila ${i + 1}: ID_LOCAL e ID_VISITANTE son el mismo equipo (ID ${idLocal}).`);
+                continue;
+              }
               if (!idsElegibles.has(idLocal)) {
                 errores.push(`Hoja "FASE 1" fila ${i + 1}: ID_LOCAL ${idLocal} no está en los equipos de este torneo.`);
                 continue;
@@ -2464,16 +2930,50 @@ export class InfoTComponent implements OnInit {
                 errores.push(`Hoja "FASE 1" fila ${i + 1}: ID_VISITANTE ${idVis} no está en los equipos de este torneo.`);
                 continue;
               }
+
+              // Validate both teams are from the same group, unless GRUPO = "INTERGRUPOS"
+              const grupoColVal = iGrupo >= 0 ? String(row[iGrupo] ?? '').trim().toUpperCase() : '';
+              const esIntergrupos = grupoColVal.includes('INTERGRUPO');
+              if (!esIntergrupos) {
+                const grupoLocal = equipoAGrupo.get(idLocal);
+                const grupoVis   = equipoAGrupo.get(idVis);
+                if (grupoLocal && grupoVis && grupoLocal !== grupoVis) {
+                  errores.push(`Hoja "FASE 1" fila ${i + 1}: Equipos de grupos distintos — "${idsElegibles.get(idLocal)}" (${grupoLocal}) vs "${idsElegibles.get(idVis)}" (${grupoVis}). Para enfrentamientos entre grupos pon "INTERGRUPOS" en la columna GRUPO.`);
+                  continue;
+                }
+              }
+
+              // Validate no duplicate match
+              const llaveF1 = `${Math.min(idLocal, idVis)}_${Math.max(idLocal, idVis)}`;
+              if (f1Vistas.has(llaveF1)) {
+                errores.push(`Hoja "FASE 1" fila ${i + 1}: Partido duplicado — "${idsElegibles.get(idLocal)}" vs "${idsElegibles.get(idVis)}".`);
+                continue;
+              }
+              f1Vistas.add(llaveF1);
+
+              // Validate date/time format
+              const fechaF1 = excelFecha(row[iFecha]);
+              const horaF1  = excelHora(row[iHora]);
+              if (fechaF1 && !/^\d{4}-\d{2}-\d{2}$/.test(fechaF1)) {
+                errores.push(`Hoja "FASE 1" fila ${i + 1}: FECHA "${row[iFecha]}" no tiene formato válido (AAAA-MM-DD).`);
+                continue;
+              }
+              if (horaF1 && !/^\d{2}:\d{2}$/.test(horaF1)) {
+                errores.push(`Hoja "FASE 1" fila ${i + 1}: HORA "${row[iHora]}" no tiene formato válido (HH:MM).`);
+                continue;
+              }
+
               programacion.push({
                 idLocal,
                 nombreLocal:     String(row[iNomLocal]  ?? idsElegibles.get(idLocal) ?? '').trim(),
                 idVisitante:     idVis,
                 nombreVisitante: String(row[iNomVis]    ?? idsElegibles.get(idVis)   ?? '').trim(),
-                fecha:    excelFecha(row[iFecha]),
-                hora:     excelHora(row[iHora]),
+                fecha:    fechaF1,
+                hora:     horaF1,
                 cancha:   String(row[iCancha]   ?? '').trim(),
                 juez:     String(row[iJuez]     ?? '').trim(),
                 delegado: iDelegado >= 0 ? String(row[iDelegado] ?? '').trim() : '',
+                grupo:    iGrupo >= 0 ? String(row[iGrupo] ?? '').trim() : '',
               });
             }
           }
@@ -2682,8 +3182,10 @@ export class InfoTComponent implements OnInit {
       });
   }
 
-  VerTitularesPartido(IdPartido: number) {
+  VerTitularesPartido(IdPartido: number, abrirModal: boolean = false) {
     this.idPartidoSelect = IdPartido;
+    this.jugadoresInscritos = [];
+    this.DirectivosP = [];
 
     this.apiRest
       .jugadoresPartidoRol(this.idTorneo, this.idPartidoSelect)
@@ -2692,23 +3194,24 @@ export class InfoTComponent implements OnInit {
           ? res.directivos
           : Object.values(res.directivos || {});
 
-        // Si el backend devuelve directamente un arreglo
         this.jugadoresInscritos = Array.isArray(res.JugadoresRol)
           ? res.JugadoresRol
           : Object.values(res.JugadoresRol || {});
+
+        if (abrirModal) {
+          this.modalInscritosAbierto = true;
+          document.body.style.overflow = 'hidden';
+          const modalElement = document.getElementById('modalVerJugadoresIns');
+          if (modalElement) {
+            const modal = new (window as any).bootstrap.Modal(modalElement);
+            modal.show();
+          }
+        }
 
         if (!this.jugadoresInscritos.length) {
           Swal.fire('No hay jugadores inscritos para este partido.');
         }
       });
-
-    setTimeout(() => {
-      const modalElement = document.getElementById('modalVerJugadoresIns');
-      if (modalElement) {
-        const modal = new bootstrap.Modal(modalElement);
-        modal.show();
-      }
-    }, 200);
   }
 
   direccionTecnicaP(IdPartido: number) {
@@ -3182,14 +3685,7 @@ export class InfoTComponent implements OnInit {
   }
 
   abrirModalInscritos(partidoId: number) {
-    // Carga los datos primero
-    this.VerTitularesPartido(partidoId);
-
-    // Abre el modal
-    this.modalInscritosAbierto = true;
-
-    // Opcional: bloquear el scroll del body
-    document.body.style.overflow = 'hidden';
+    this.VerTitularesPartido(partidoId, true);
   }
 
   cerrarModalInscritos() {

@@ -122,6 +122,7 @@
                   <img [src]="jug['img1'] ? pathIm + jug['img1'] : '../../../../assets/img/nd.png'"
                     (click)="jug['img1'] ? openModal(pathIm + jug['img1'], jug.nombre) : null"
                     data-bs-toggle="modal" data-bs-target="#exampleModal"
+                    loading="lazy"
                     class="w-12 h-12 rounded-lg object-cover border-2 border-zinc-200 dark:border-[#27272a] flex-shrink-0 cursor-pointer">
 
                   <!-- Info principal -->

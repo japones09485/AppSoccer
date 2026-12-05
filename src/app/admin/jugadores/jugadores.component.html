@@ -165,7 +165,7 @@
                       class="relative group w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-all duration-150">
                       <i class="fa fa-edit text-xs"></i><span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-zinc-900 dark:bg-zinc-700 px-1.5 py-0.5 text-[9px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-sm z-20">Editar</span>
                     </button>
-                    <button *ngIf="UserLog.perfil == 1" (click)="deleteJugador(jug.id!)"
+                    <button *ngIf="(UserLog.perfil == 1 || UserLog.perfil == 5)" (click)="deleteJugador(jug.id!)"
                       class="relative group w-8 h-8 rounded-lg flex items-center justify-center bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/20 hover:bg-red-100 dark:hover:bg-red-500/20 transition-all duration-150">
                       <i class="fa fa-trash text-xs"></i><span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-zinc-900 dark:bg-zinc-700 px-1.5 py-0.5 text-[9px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-sm z-20">Eliminar</span>
                     </button>
@@ -196,7 +196,7 @@
                     class="relative group w-8 h-8 rounded-lg flex items-center justify-center bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 hover:bg-amber-100 dark:hover:bg-amber-500/20 transition-all duration-150">
                     <i class="fa fa-edit text-xs"></i><span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-zinc-900 dark:bg-zinc-700 px-1.5 py-0.5 text-[9px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-sm z-20">Editar</span>
                   </button>
-                  <button *ngIf="UserLog.perfil == 1" (click)="deleteJugador(jug.id!)"
+                  <button *ngIf="(UserLog.perfil == 1 || UserLog.perfil == 5)" (click)="deleteJugador(jug.id!)"
                     class="relative group w-8 h-8 rounded-lg flex items-center justify-center bg-red-50 dark:bg-red-500/10 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-500/20 hover:bg-red-100 dark:hover:bg-red-500/20 transition-all duration-150">
                     <i class="fa fa-trash text-xs"></i><span class="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-zinc-900 dark:bg-zinc-700 px-1.5 py-0.5 text-[9px] font-medium text-white opacity-0 group-hover:opacity-100 transition-opacity duration-150 shadow-sm z-20">Eliminar</span>
                   </button>
@@ -461,7 +461,7 @@
           </div>
 
           <!-- Estado de cuenta -->
-          <div class="bg-amber-500/5 p-4 rounded-xl border border-amber-500/20" *ngIf="UserLog.perfil == 1">
+          <div class="bg-amber-500/5 p-4 rounded-xl border border-amber-500/20" *ngIf="(UserLog.perfil == 1 || UserLog.perfil == 5)">
             <div class="flex items-center justify-between">
               <span class="text-amber-600 dark:text-amber-400 text-[11px] font-semibold">Estado de cuenta</span>
               <select formControlName="estado"

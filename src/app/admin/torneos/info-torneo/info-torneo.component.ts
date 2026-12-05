@@ -288,7 +288,7 @@ export class InfoTorneoComponent implements OnInit {
   }
 
   inicio() {
-    if (this.perfilUsuario == 1) {
+    if (this.perfilUsuario == 1 || this.perfilUsuario == 5) {
       this.router.navigate(['/adminTemp']);
     } else if (this.perfilUsuario == 2) {
       this.router.navigate(['/AdminEq']);

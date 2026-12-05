@@ -50,6 +50,8 @@ export class JugadoresComponent implements OnInit {
   jugadoresFiltrados: any[] = [];
   p = 1;
   paginas = 0;
+  modoFiltro = false;
+  filtroActivo = { nombre: '', identificacion: '', correo: '' };
   imgVisi: string = '';
   JugadorVisi: string = '';
   mostrarModal: boolean = false;
@@ -157,13 +159,18 @@ export class JugadoresComponent implements OnInit {
   }
 
   sigPag(pag: number) {
-
-
-    this.apiRest.get_All_jugadores(pag).subscribe((res: any) => {
-      this.jugadores = res.jugadores;
-      this.paginas = res.cant_paginas;
-    });
-
+    if (this.modoFiltro) {
+      const { nombre, identificacion, correo } = this.filtroActivo;
+      this.apiRest.get_All_jugadoresFilt(nombre, identificacion, correo, pag).subscribe((res: any) => {
+        this.jugadores = res.jugadores;
+        this.paginas = res.cant_paginas;
+      });
+    } else {
+      this.apiRest.get_All_jugadores(pag).subscribe((res: any) => {
+        this.jugadores = res.jugadores;
+        this.paginas = res.cant_paginas;
+      });
+    }
   }
 
   addJugador() {
@@ -577,12 +584,13 @@ export class JugadoresComponent implements OnInit {
     const identificacion = this.filtroIdentificacion.toLowerCase();
     const correo = this.filtroCorreo.toLowerCase();
 
-    this.apiRest.get_All_jugadoresFilt(nombre, identificacion, correo).subscribe((res: any) => {
+    this.modoFiltro = true;
+    this.filtroActivo = { nombre, identificacion, correo };
+
+    this.apiRest.get_All_jugadoresFilt(nombre, identificacion, correo, 1).subscribe((res: any) => {
       this.jugadores = res.jugadores;
       this.paginas = res.cant_paginas;
     });
-
-
   }
 
   Inicio() {

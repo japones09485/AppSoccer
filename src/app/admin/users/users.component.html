@@ -44,6 +44,7 @@
           <option value="2">Admin Club</option>
           <option value="3">Delegado</option>
           <option value="4">Jugador</option>
+          <option value="5">Aliado</option>
         </select>
         <i class="fa fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 text-[10px] pointer-events-none"></i>
       </div>
@@ -126,6 +127,7 @@
                     <span *ngSwitchCase="'2'" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-sky-50 text-sky-600 border border-sky-200 dark:bg-sky-500/10 dark:text-sky-400 dark:border-sky-500/20">Admin Equipo</span>
                     <span *ngSwitchCase="'3'" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-500/10 dark:text-indigo-400 dark:border-indigo-500/20">Delegado</span>
                     <span *ngSwitchCase="'4'" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-zinc-100 text-zinc-500 border border-zinc-200 dark:bg-zinc-800 dark:text-zinc-400 dark:border-zinc-700">Admin Cat.</span>
+                    <span *ngSwitchCase="'5'" class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20">Aliado</span>
                     <span *ngSwitchDefault class="text-[11px] text-zinc-400 dark:text-zinc-500 italic">ID: {{us.perfil}}</span>
                   </div>
                 </td>
@@ -280,6 +282,7 @@
                   <option [value]="2">Admin Equipo</option>
                   <option [value]="3">Delegado de Cancha</option>
                   <option [value]="4">Admin Categoría</option>
+                  <option [value]="5">Aliado</option>
                 </select>
                 <i class="fa fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 dark:text-zinc-500 text-[10px] pointer-events-none"></i>
               </div>

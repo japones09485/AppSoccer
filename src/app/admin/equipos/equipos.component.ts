@@ -50,6 +50,8 @@ export class EquiposComponent implements OnInit {
   filtroNombre: string = '';
   filtroEmail: string = '';
   paginas = 0;
+  modoFiltro = false;
+  filtroActivo = { nombre: '', email: '' };
   usuariosEquipoModal: any[] = [];
   nombreEquipoModal: string = '';
   enviandoIdUsuario: number | null = null;
@@ -126,15 +128,18 @@ export class EquiposComponent implements OnInit {
   }
 
     sigPag(pag: number) {
-
-
-     this.apiRest.get_All_equipos(pag)
-      .subscribe((res: any) => {
+    if (this.modoFiltro) {
+      const { nombre, email } = this.filtroActivo;
+      this.apiRest.get_All_EquiposFilt(nombre, email, pag).subscribe((res: any) => {
         this.equipos = res.equipos;
         this.paginas = res.cant_paginas;
-
-
       });
+    } else {
+      this.apiRest.get_All_equipos(pag).subscribe((res: any) => {
+        this.equipos = res.equipos;
+        this.paginas = res.cant_paginas;
+      });
+    }
 
   }
 
@@ -570,12 +575,13 @@ aplicarFiltros() {
   const nombre = this.filtroNombre?.toLowerCase() || '';
   const email = this.filtroEmail?.toLowerCase() || '';
 
-  this.apiRest.get_All_EquiposFilt(nombre,email).subscribe((res: any) => {
-      this.equipos = res.equipos;
-      this.paginas = res.cant_paginas;
+  this.modoFiltro = true;
+  this.filtroActivo = { nombre, email };
 
+  this.apiRest.get_All_EquiposFilt(nombre, email, 1).subscribe((res: any) => {
+    this.equipos = res.equipos;
+    this.paginas = res.cant_paginas;
   });
-
 }
 
 

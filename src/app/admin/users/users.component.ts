@@ -43,6 +43,8 @@ export class UsersComponent implements OnInit {
   filtroUsuario: string = '';
   filtroPerfil: string = '';
   paginas = 0;
+  modoFiltro = false;
+  filtroActivo = { nombre: '', usuario: '', perfil: '' };
 
   private readonly destroyRef = inject(DestroyRef);
 
@@ -85,13 +87,18 @@ export class UsersComponent implements OnInit {
   }
 
   sigPag(pag: number) {
-
-    
+    if (this.modoFiltro) {
+      const { nombre, usuario, perfil } = this.filtroActivo;
+      this.apiRest.get_All_usersFilt(nombre, usuario, perfil, pag).subscribe((res: any) => {
+        this.users = res.users;
+        this.paginas = res.cant_paginas;
+      });
+    } else {
       this.apiRest.get_All_users(pag).subscribe((res: any) => {
         this.users = res.users;
         this.paginas = res.cant_paginas;
       });
-
+    }
   }
 
   initForm() {
@@ -224,11 +231,13 @@ export class UsersComponent implements OnInit {
     const usuario = this.filtroUsuario.toLowerCase();
     const perfil = this.filtroPerfil;
 
-    this.apiRest.get_All_usersFilt(nombre,usuario,perfil)
-      .subscribe((res: any) => {
-        this.users = res.users;
-        this.paginas = res.cant_paginas;
-      });
+    this.modoFiltro = true;
+    this.filtroActivo = { nombre, usuario, perfil };
+
+    this.apiRest.get_All_usersFilt(nombre, usuario, perfil, 1).subscribe((res: any) => {
+      this.users = res.users;
+      this.paginas = res.cant_paginas;
+    });
   }
 
   getNombreEquipo(fkEquipo: any): string | null {

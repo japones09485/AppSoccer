@@ -34,6 +34,8 @@ export class TorneosComponent implements OnInit, OnDestroy {
   idEdit = 0;
   operation = 'add';
   imgVisi : String = '';
+  private userPerfil: number = 0;
+  private userId: number = 0;
   TorneoVisi : String = '';
   categoriasDisponibles: any[] = [];
   cantFase!:number;
@@ -60,7 +62,10 @@ export class TorneosComponent implements OnInit, OnDestroy {
     this.initForm();
     this.loadCategorias();
     this.creando = false;
-    this.apiRest.get_All_torneos()
+    const u = this.apiRest.getUsuario();
+    this.userPerfil = u?.perfil ?? 0;
+    this.userId = u?.id ?? 0;
+    this.apiRest.get_All_torneos(undefined, this.userId, this.userPerfil)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (res: any) => {
@@ -72,7 +77,7 @@ export class TorneosComponent implements OnInit, OnDestroy {
   }
 
   sigPag(pag: number) {
-    this.apiRest.get_All_torneos(pag).subscribe({
+    this.apiRest.get_All_torneos(pag, this.userId, this.userPerfil).subscribe({
       next: (res: any) => {
         this.torneos = res.torneos;
         this.paginas = res.cant_paginas;
@@ -131,6 +136,9 @@ export class TorneosComponent implements OnInit, OnDestroy {
     this.frmGuardar.set('data', JSON.stringify(this.TorneoForm.value));
     this.frmGuardar.set('operacion', this.operation);
     this.frmGuardar.set('idEdit', JSON.stringify(this.idEdit));
+    this.frmGuardar.set('fk_creador', String(this.userId));
+    this.frmGuardar.set('perfil', String(this.userPerfil));
+    this.frmGuardar.set('idUsuario', String(this.userId));
 
     this.isLoading = true;
     this.apiRest.addTorneo(this.frmGuardar).subscribe({
@@ -138,6 +146,7 @@ export class TorneosComponent implements OnInit, OnDestroy {
         this.isLoading = false;
         if (data.success == true) {
           this.torneos = data.torneos;
+          this.paginas = data.cant_paginas ?? this.paginas;
           Swal.fire(data.msj);
           this.initForm();
           this.creando = false;
@@ -163,11 +172,10 @@ export class TorneosComponent implements OnInit, OnDestroy {
     }).then((result) => {
       /* Read more about isConfirmed, isDenied below */
       if (result.isConfirmed) {
-        this.apiRest.deleteTorneo(id)
+        this.apiRest.deleteTorneo(id, this.userId, this.userPerfil)
           .subscribe((res: any) => {
             this.torneos = res.torneos;
             Swal.fire(res.msj);
-
           });
       }
     });
@@ -327,26 +335,22 @@ export class TorneosComponent implements OnInit, OnDestroy {
 
   CambiarEstadoT(nuevoEstado: number, tr: any) {
     tr.estado = +nuevoEstado;
-
-     this.apiRest.CambiarEstadoT(nuevoEstado,tr.id)
-          .subscribe((res: any) => {
-            this.torneos = res.torneos;
-            Swal.fire(res.msj);
-
+    this.apiRest.CambiarEstadoT(nuevoEstado, tr.id, this.userId, this.userPerfil)
+      .subscribe((res: any) => {
+        this.torneos = res.torneos;
+        Swal.fire(res.msj);
       });
   }
 
 
 filtrarTorneos() {
   const nombre = this.filtroNombre.toLowerCase().trim();
-   const estado = this.filtroEstado;
-
-  this.apiRest.get_All_torneosFilt(nombre,estado).subscribe((res: any) => {
-        this.torneos = res.torneos;
-        this.paginas = res.cant_paginas;
-      });
-
-  }
+  const estado = this.filtroEstado;
+  this.apiRest.get_All_torneosFilt(nombre, estado, this.userId, this.userPerfil).subscribe((res: any) => {
+    this.torneos = res.torneos;
+    this.paginas = res.cant_paginas;
+  });
+}
 
 
    ReporteJugadoresTorneo(IdTorneo: number) {

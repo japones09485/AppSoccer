@@ -442,7 +442,7 @@ export class InfoTComponent implements OnInit {
   }
 
   inicio() {
-    if (this.perfilUsuario == 1) {
+    if (this.perfilUsuario == 1 || this.perfilUsuario == 5) {
       this.router.navigate(['/adminTemp']);
     } else if (this.perfilUsuario == 2) {
       this.router.navigate(['/AdminEq']);
@@ -1808,7 +1808,13 @@ export class InfoTComponent implements OnInit {
     const nombreTorneo = t.nombre || 'Torneo';
     const categoriaNombre = this.getNombreCategoria(String(t.categoria));
     const numFases = Number(t.num_fases) || 1;
-    const gruposFase1 = this.grupos.filter((g: any) => Number(g.fase) === 1);
+    const gruposFase1Db = this.grupos.filter((g: any) => Number(g.fase) === 1);
+    const gruposFase1Raw = gruposFase1Db.length > 0
+      ? gruposFase1Db
+      : Array.from({ length: Number(t.num_gruposF1) || 0 }, (_: unknown, i: number) =>
+          ({ nombre: String.fromCharCode(65 + i), id: null, detalle: [] }));
+    const gruposFase1 = gruposFase1Raw.filter((g: any, idx: number) =>
+      gruposFase1Raw.findIndex((x: any) => x.nombre === g.nombre) === idx);
     const equiposActivos = this.equiposTorneo.filter((eq: any) => eq.estado === true);
     const wb = new ExcelJS.Workbook();
 
@@ -2095,7 +2101,13 @@ export class InfoTComponent implements OnInit {
     const nombreTorneo = t.nombre || 'Torneo';
     const categoriaNombre = this.getNombreCategoria(String(t.categoria));
     const numFases = Number(t.num_fases) || 1;
-    const gruposFase1 = this.grupos.filter((g: any) => Number(g.fase) === 1);
+    const gruposFase1Db2 = this.grupos.filter((g: any) => Number(g.fase) === 1);
+    const gruposFase1Raw2 = gruposFase1Db2.length > 0
+      ? gruposFase1Db2
+      : Array.from({ length: Number(t.num_gruposF1) || 0 }, (_: unknown, i: number) =>
+          ({ nombre: String.fromCharCode(65 + i), id: null, detalle: [] }));
+    const gruposFase1 = gruposFase1Raw2.filter((g: any, idx: number) =>
+      gruposFase1Raw2.findIndex((x: any) => x.nombre === g.nombre) === idx);
     const nGrupos = gruposFase1.length || 1;
     const equiposActivos2 = this.equiposTorneo.filter((eq: any) => eq.estado === true);
     const equiposMezclados = [...equiposActivos2].sort(() => Math.random() - 0.5);
@@ -3348,8 +3360,20 @@ export class InfoTComponent implements OnInit {
   }
 
   get equiposTorneoVista(): Equipos[] {
-    if (Number(this.perfilUsuario) === 1) return this.equiposTorneo;
-    return this.equiposTorneo.filter((eq: any) => !!eq.estado);
+    let lista: Equipos[];
+    if (Number(this.perfilUsuario) === 1 || Number(this.perfilUsuario) === 5) {
+      lista = this.equiposTorneo;
+    } else {
+      lista = this.equiposTorneo.filter((eq: any) => !!eq.estado);
+    }
+    if (Number(this.perfilUsuario) === 2 && this.usuario?.fk_equipo) {
+      return [...lista].sort((a: any, b: any) => {
+        const aEsMio = Number(a.id) === Number(this.usuario.fk_equipo) ? -1 : 0;
+        const bEsMio = Number(b.id) === Number(this.usuario.fk_equipo) ? -1 : 0;
+        return aEsMio - bEsMio;
+      });
+    }
+    return lista;
   }
 
   JugadoresParticipante(IdEquipo: number) {
@@ -3659,7 +3683,7 @@ export class InfoTComponent implements OnInit {
   cambiarTab(opcion: string) {
     this.tabActiva = opcion;
 
-    if (this.tabActiva == 'inicio' && this.perfilUsuario == 1) {
+    if (this.tabActiva == 'inicio' && (this.perfilUsuario == 1 || this.perfilUsuario == 5)) {
       this.router.navigate(['/adminTemp']);
     }
 

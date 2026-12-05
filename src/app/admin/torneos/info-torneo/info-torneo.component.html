@@ -1,4 +1,4 @@
-<div class="container-fluid  p-5" id="content">
+﻿<div class="container-fluid  p-5" id="content">
 
 
   <div class="row">
@@ -37,13 +37,13 @@
               </li>
 
 
-              <li class="nav-item" *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 3)">
+              <li class="nav-item" *ngIf="((this.perfilUsuario == 1 || this.perfilUsuario == 5) || this.perfilUsuario == 3)">
                 <a class="nav-link text-success hover-success" (click)="opMenu(3)">
                   <i class="bi bi-calendar-event me-1"></i> Equipos participantes
                 </a>
               </li>
 
-              <li class="nav-item" *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 3)">
+              <li class="nav-item" *ngIf="((this.perfilUsuario == 1 || this.perfilUsuario == 5) || this.perfilUsuario == 3)">
                 <a class="nav-link text-success hover-success" (click)="opMenu(4)">
                   <i class="bi bi-ui-checks me-1"></i> Formulario inscripción
                 </a>
@@ -102,7 +102,7 @@
 
                     <div class="d-grid gap-2 col-6 mx-auto">
 
-                      <button *ngIf="this.perfilUsuario == 1 " (click)="RecalcularFase(1)" type="button"
+                      <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) " (click)="RecalcularFase(1)" type="button"
                         class="btn btn-warning m-1" title="Recalcular"><i class="fa fa-cog"></i> Recalcular Torneo
                       </button>
 
@@ -168,12 +168,12 @@
                 <h5 class="text-white bg-primary p-2 rounded text-center">
 
                   <button
-                    *ngIf="this.perfilUsuario == 1 && torneoSelect.ValidF1==2 && torneoSelect.ValidF2!=2 && torneoSelect.ValidF3!=2 && torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
+                    *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) && torneoSelect.ValidF1==2 && torneoSelect.ValidF2!=2 && torneoSelect.ValidF3!=2 && torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
                     (click)="anularFase(1)" type="button" class="btn btn-danger m-1" title="Anular fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(1)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(1)" type="button"
                     class="btn btn-info m-1" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
                   {{nameFase(1)}}
 
@@ -185,7 +185,7 @@
                     <div class="card h-100" *ngIf="gr.fase == 1">
                       <div class="card-header d-flex flex-column bg-success">
                         <h5 class="card-title text-center">
-                          <button *ngIf="torneoSelect.estado== 0 && this.perfilUsuario == 1" (click)="addEquipo(gr.id)"
+                          <button *ngIf="torneoSelect.estado== 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="addEquipo(gr.id)"
                             type="button" class="btn btn-info" title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                           GRUPO {{ gr.nombre }}
                         </h5>
@@ -216,14 +216,14 @@
 
 
                                   <button (click)="Selectequ(equipo)"
-                                    *ngIf="torneoSelect.ValidF1==2 && torneoSelect.ValidF2==1 && this.perfilUsuario == 1"
+                                    *ngIf="torneoSelect.ValidF1==2 && torneoSelect.ValidF2==1 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                     type="button" class="btn btn-info btn-sm" style="padding: 2px 6px;"
                                     data-bs-toggle="modal" data-bs-target="#CambioEq"><i
                                       class="fa fa-recycle"></i></button>
                                 </td>
 
                                 <td>
-                                  <button *ngIf="torneoSelect.ValidF1== 0 && this.perfilUsuario == 1"
+                                  <button *ngIf="torneoSelect.ValidF1== 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                     (click)="deleteEqGr(gr.id, equipo.id)" type="button"
                                     class="btn btn-outline-danger btn-sm" style="padding: 2px 6px;">X</button>
                                 </td>
@@ -251,7 +251,7 @@
               </div>
 
               <div class="text-center">
-                <button (click)="CerrarFase(1)" *ngIf="torneoSelect.ValidF1 == 0 && this.perfilUsuario == 1"
+                <button (click)="CerrarFase(1)" *ngIf="torneoSelect.ValidF1 == 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                   type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                   Validar Fase 1
                 </button>
@@ -268,12 +268,12 @@
                 <h5 class="text-white bg-primary p-2 rounded text-center">
 
                   <button
-                    *ngIf="this.perfilUsuario == 1 && torneoSelect.ValidF2==2 && torneoSelect.ValidF3!=2 && torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2"
+                    *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) && torneoSelect.ValidF2==2 && torneoSelect.ValidF3!=2 && torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2"
                     (click)="anularFase(2)" type="button" class="btn btn-danger m-1" title="Anular fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(2)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(2)" type="button"
                     class="btn btn-info m-1" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
 
@@ -285,11 +285,11 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF2 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF2 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,2,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
                             {{ gr.nombre }}
@@ -313,14 +313,14 @@
                                 <tr *ngFor="let cal of this.calendarioPre[2]">
                                   <td>
                                     <button
-                                      *ngIf="gr.id == cal.fk_grupo  && this.perfilUsuario == 1 && torneoSelect.ValidF2 !=2"
+                                      *ngIf="gr.id == cal.fk_grupo  && (this.perfilUsuario == 1 || this.perfilUsuario == 5) && torneoSelect.ValidF2 !=2"
                                       (click)="deletecalenPr(cal.id)" type="button"
                                       class="btn btn-outline-danger m-1">X</button>
 
 
 
                                     <button (click)="resetProgramacionPre(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-warning m-1" data-bs-toggle="modal"
                                       [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -362,7 +362,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(2)"
-                    *ngIf="torneoSelect.ValidF1 == 1 && torneoSelect.ValidF2== 0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF1 == 1 && torneoSelect.ValidF2== 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 2
                   </button>
@@ -437,12 +437,12 @@
               <div class="col-12" *ngIf="this.numero_fases>=3 && torneoSelect.ValidF2!=0">
                 <h5 class="text-white bg-primary p-2 rounded text-center">
                   <button
-                    *ngIf="this.perfilUsuario == 1 && torneoSelect.ValidF3==2 &&  torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
+                    *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) && torneoSelect.ValidF3==2 &&  torneoSelect.ValidF4!=2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
                     (click)="anularFase(3)" type="button" class="btn btn-danger m-1" title="Editar nombre fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(3)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(3)" type="button"
                     class="btn btn-info m2-2" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
                   {{nameFase(3)}}
@@ -453,12 +453,12 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF3 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF3 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,3,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
 
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
 
@@ -484,11 +484,11 @@
                                 <tr *ngFor="let cal of this.calendarioPre[3]">
                                   <td>
                                     <button
-                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF3 !=2 && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF3 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       (click)="deletecalenPr(cal.id)" type="button"
                                       class="btn btn-outline-danger btn-sm px-2">X</button>
 
-                                    <button *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                    <button *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       (click)="resetProgramacionPre(cal.id)" type="button" class="btn btn-warning m-1"
                                       data-bs-toggle="modal" [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -527,7 +527,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(3)"
-                    *ngIf="torneoSelect.ValidF2 == 1 && torneoSelect.ValidF3==0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF2 == 1 && torneoSelect.ValidF3==0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 3
                   </button>
@@ -601,12 +601,12 @@
               <div class="col-12" *ngIf="this.numero_fases>=4 && torneoSelect.ValidF3!=0">
                 <h5 class="text-white bg-primary p-2 rounded text-center">
                   <button
-                    *ngIf="this.perfilUsuario == 1 &&  torneoSelect.ValidF4==2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
+                    *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) &&  torneoSelect.ValidF4==2 && torneoSelect.ValidF5!=2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
                     (click)="anularFase(4)" type="button" class="btn btn-danger m-1" title="Editar nombre fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(4)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(4)" type="button"
                     class="btn btn-info m2-2" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
                   {{nameFase(4) }}
@@ -617,11 +617,11 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF4 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF4 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,4,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
 
@@ -646,11 +646,11 @@
                                 <tr *ngFor="let cal of this.calendarioPre[4]">
                                   <td>
                                     <button (click)="deletecalenPr(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF4 !=2 && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF4 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-outline-danger btn-sm px-2">X</button>
 
                                     <button (click)="resetProgramacionPre(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-warning m-1" data-bs-toggle="modal"
                                       [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -689,7 +689,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(4)"
-                    *ngIf="torneoSelect.ValidF3 == 1 && torneoSelect.ValidF4==0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF3 == 1 && torneoSelect.ValidF4==0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 4
                   </button>
@@ -764,12 +764,12 @@
                 <h5 class="text-white bg-primary p-2 rounded text-center">
 
                   <button
-                    *ngIf="this.perfilUsuario == 1 && torneoSelect.ValidF5==2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
+                    *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) && torneoSelect.ValidF5==2 && torneoSelect.ValidF6!=2 && torneoSelect.ValidF7!=2 "
                     (click)="anularFase(5)" type="button" class="btn btn-danger m-1" title="Editar nombre fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(5)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(5)" type="button"
                     class="btn btn-info m2-2" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
 
@@ -781,12 +781,12 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF5 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF5 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,5,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
 
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
                             {{ gr.nombre }}
@@ -810,11 +810,11 @@
                                 <tr *ngFor="let cal of this.calendarioPre[5]">
                                   <td>
                                     <button (click)="deletecalenPr(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF5 !=2 && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF5 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-outline-danger btn-sm px-2">X</button>
 
                                     <button (click)="resetProgramacionPre(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-warning m-1" data-bs-toggle="modal"
                                       [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -852,7 +852,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(5)"
-                    *ngIf="torneoSelect.ValidF4 == 1 && torneoSelect.ValidF5==0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF4 == 1 && torneoSelect.ValidF5==0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 5
                   </button>
@@ -927,12 +927,12 @@
               <div class="col-12" *ngIf="this.numero_fases>=6 && torneoSelect.ValidF5!=0">
                 <h5 class="text-white bg-primary p-2 rounded text-center">
 
-                  <button *ngIf="this.perfilUsuario == 1  && torneoSelect.ValidF6==2 && torneoSelect.ValidF7!=2 "
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)  && torneoSelect.ValidF6==2 && torneoSelect.ValidF7!=2 "
                     (click)="anularFase(6)" type="button" class="btn btn-danger m-1" title="Editar nombre fase"><i
                       class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(6)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(6)" type="button"
                     class="btn btn-info m2-2" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
                   {{nameFase(6)}}
@@ -943,12 +943,12 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF6 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF6 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,6,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
 
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
 
@@ -973,11 +973,11 @@
                                 <tr *ngFor="let cal of this.calendarioPre[6]">
                                   <td>
                                     <button (click)="deletecalenPr(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF6 !=2 && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF6 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-outline-danger btn-sm px-2">X</button>
 
                                     <button (click)="resetProgramacionPre(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-warning m-1" data-bs-toggle="modal"
                                       [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -1015,7 +1015,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(6)"
-                    *ngIf="torneoSelect.ValidF5 == 1 && torneoSelect.ValidF6 == 0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF5 == 1 && torneoSelect.ValidF6 == 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 6
                   </button>
@@ -1090,11 +1090,11 @@
               <div class="col-12" *ngIf="this.numero_fases>=7 && torneoSelect.ValidF6!=0">
                 <h5 class="text-white bg-primary p-2 rounded text-center">
 
-                  <button *ngIf="this.perfilUsuario == 1  && torneoSelect.ValidF7==2" (click)="anularFase(7)"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)  && torneoSelect.ValidF7==2" (click)="anularFase(7)"
                     type="button" class="btn btn-danger m-1" title="Editar nombre fase"><i class="fa fa-arrow-left"></i>
                   </button>
 
-                  <button *ngIf="this.perfilUsuario == 1" (click)="editNameFase(7)" type="button"
+                  <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameFase(7)" type="button"
                     class="btn btn-info m2-2" title="Editar nombre fase"><i class="fa fa-edit"></i></button>
 
 
@@ -1106,12 +1106,12 @@
                       <div class="card h-100 w-100 shadow-sm">
                         <div class="card-header bg-success text-center">
                           <h5 class="card-title m-0">
-                            <button *ngIf="torneoSelect.ValidF7 !=2 && this.perfilUsuario == 1"
+                            <button *ngIf="torneoSelect.ValidF7 !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                               (click)="addAfases(gr.id,7,gr.nombre)" type="button" class="btn btn-info mb-2"
                               title="Agregar Equipo a grupo {{ gr.nombre }}">+</button>
                             <br>
 
-                            <button *ngIf="this.perfilUsuario == 1" (click)="editNameGrupo(gr)" type="button"
+                            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="editNameGrupo(gr)" type="button"
                               class="btn btn-outline-info m2-2" title="Editar nombre grupo"><i
                                 class="fa fa-edit"></i></button>
 
@@ -1136,11 +1136,11 @@
                                 <tr *ngFor="let cal of this.calendarioPre[7]">
                                   <td>
                                     <button (click)="deletecalenPr(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF7  !=2 && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && torneoSelect.ValidF7  !=2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-outline-danger btn-sm px-2">X</button>
 
                                     <button (click)="resetProgramacionPre(cal.id)" type="button"
-                                      *ngIf="gr.id == cal.fk_grupo && this.perfilUsuario == 1"
+                                      *ngIf="gr.id == cal.fk_grupo && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                                       class="btn btn-warning m-1" data-bs-toggle="modal"
                                       [attr.data-bs-target]="'#calenModalPre'">
                                       <i class="fa fa-calendar"></i>
@@ -1179,7 +1179,7 @@
 
                 <div class="text-center">
                   <button (click)="CerrarFase(7)"
-                    *ngIf="torneoSelect.ValidF6 == 1 && torneoSelect.ValidF7 == 0 && this.perfilUsuario == 1"
+                    *ngIf="torneoSelect.ValidF6 == 1 && torneoSelect.ValidF7 == 0 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                     type="button" class="btn btn-warning m-3 text-white hover-red w-100 fs-2">
                     Validar Fase 7
                   </button>
@@ -1187,7 +1187,7 @@
               </div>
 
               <!-- Fase 7 - Validada -->
-              <div class="col-12" *ngIf="this.torneoSelect.ValidF7 == 2 && this.perfilUsuario == 1">
+              <div class="col-12" *ngIf="this.torneoSelect.ValidF7 == 2 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)">
                 <div class="card shadow-sm p-3 rounded">
                   <h5 class="text-center text-primary mb-3">Grupos Fase 7</h5>
                   <div class="d-flex justify-content-center flex-wrap">
@@ -1570,7 +1570,7 @@
       <div class="ms-auto d-flex align-items-center gap-3">
 
         <!-- Grupo de radio buttons para elegir formato -->
-        <div *ngIf="!isLoading  && this.perfilUsuario == 1" class="ms-auto d-flex align-items-center gap-2">
+        <div *ngIf="!isLoading  && (this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="ms-auto d-flex align-items-center gap-2">
           <!-- Select pequeño y sutil -->
           <div class="dropdown">
             <select class="form-select form-select-sm shadow-sm" style="width: auto;" [(ngModel)]="formatoSeleccionado">
@@ -1583,7 +1583,7 @@
 
 
         <!-- Botón para generar calendario -->
-        <button *ngIf="!isLoading  && this.perfilUsuario == 1" type="button" class="btn btn-warning"
+        <button *ngIf="!isLoading  && (this.perfilUsuario == 1 || this.perfilUsuario == 5)" type="button" class="btn btn-warning"
           (click)="calendarioPartidos(formatoSeleccionado)">
           Generar Calendario
         </button>
@@ -1603,7 +1603,7 @@
 
 
           <div class="group-header-pro">
-            <button *ngIf="this.perfilUsuario == 1" (click)="NuevoPartido(grupo)" type="button"
+            <button *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" (click)="NuevoPartido(grupo)" type="button"
               class="mbtn mbtn-activate" style="font-size:.7rem;padding:2px 8px;"
               title="Agregar Partido"><i class="fa fa-plus"></i></button>
             <span>Grupo {{ grupo.key }}</span>
@@ -1838,7 +1838,7 @@
                   </div><!-- /match-actions-row -->
 
                   <!-- Admin action buttons (Programar, Resultado, Validar, etc.) -->
-                  <ng-container *ngIf="this.perfilUsuario == 1 || this.perfilUsuario == 3">
+                  <ng-container *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5) || this.perfilUsuario == 3">
                     <div class="match-actions-row" style="border-top:none;padding-top:0;">
 
                     <!-- Botón Programar -->
@@ -2233,18 +2233,18 @@
                       <i class="fa fa-check"></i> Validar
                     </button>
 
-                    <button type="button" *ngIf="partido.estado == 3 && this.perfilUsuario == 1"
+                    <button type="button" *ngIf="partido.estado == 3 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                       (click)="ReversarResultado(partido.id, partido.estado, partido.fk_torneo)"
                       class="mbtn mbtn-reverse">
                       <i class="fa fa-undo"></i> Reversar
                     </button>
 
-                    <button type="button" *ngIf="partido.estado < 3 && this.perfilUsuario == 1"
+                    <button type="button" *ngIf="partido.estado < 3 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                       (click)="AnularPartido(partido.id, partido.fk_torneo, 4)" class="mbtn mbtn-cancel">
                       <i class="fa fa-times"></i> Anular
                     </button>
 
-                    <button type="button" *ngIf="partido.estado == 4 && this.perfilUsuario == 1"
+                    <button type="button" *ngIf="partido.estado == 4 && (this.perfilUsuario == 1 || this.perfilUsuario == 5)"
                       (click)="ActivarPartido(partido.id, partido.fk_torneo, 0)" class="mbtn mbtn-activate">
                       <i class="fa fa-plus"></i> Activar
                     </button>
@@ -2259,7 +2259,7 @@
         <!-- BOTÓN POR FASE -->
         <div class="d-flex justify-content-center">
           <button
-            *ngIf="getValidFase(torneoSelect, fase.key) == 1 && (this.perfilUsuario == 1 || this.perfilUsuario == 3)"
+            *ngIf="getValidFase(torneoSelect, fase.key) == 1 && ((this.perfilUsuario == 1 || this.perfilUsuario == 5) || this.perfilUsuario == 3)"
             (click)="validarFase(idTorneo, (+fase.key) + 1 )" type="button"
             class="btn btn-warning text-dark fw-bold px-5 py-3 rounded-pill border border-primary hover-red"
             style="width: 800px; font-size: 1.5rem;">
@@ -2275,7 +2275,7 @@
 
     </div>
 
-    <div *ngIf="this.VlParticipante && this.perfilUsuario == 1" class="col-12 col-lg-12">
+    <div *ngIf="this.VlParticipante && (this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="col-12 col-lg-12">
 
       <nav class="navbar navbar-expand-lg navbar-light bg-light border border-success rounded">
         <div class="container-fluid">
@@ -2523,9 +2523,9 @@
 
             <th class="bg-success text-light" scope="col">Info</th>
             <th class="bg-success text-light" scope="col">Nombre</th>
-            <th *ngIf="this.perfilUsuario == 1" class="bg-success text-light" scope="col">Email</th>
+            <th *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="bg-success text-light" scope="col">Email</th>
             <th class="bg-success text-light" scope="col">Categorias</th>
-            <th *ngIf="this.perfilUsuario == 1" class="bg-success text-light" scope="col">Estado</th>
+            <th *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="bg-success text-light" scope="col">Estado</th>
           </tr>
         </thead>
         <tbody>
@@ -2635,9 +2635,9 @@
 
             <th class="bg-success text-light" scope="col">Info</th>
             <th class="bg-success text-light" scope="col">Nombre</th>
-            <th *ngIf="this.perfilUsuario == 1" class="bg-success text-light" scope="col">Email</th>
+            <th *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="bg-success text-light" scope="col">Email</th>
             <th class="bg-success text-light" scope="col">Categorias</th>
-            <th *ngIf="this.perfilUsuario == 1" class="bg-success text-light" scope="col">Estado</th>
+            <th *ngIf="(this.perfilUsuario == 1 || this.perfilUsuario == 5)" class="bg-success text-light" scope="col">Estado</th>
           </tr>
         </thead>
         <tbody>

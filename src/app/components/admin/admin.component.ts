@@ -37,18 +37,15 @@ export class AdminComponent {
     sessionStorage.setItem('token', res.token);
     sessionStorage.setItem('user', JSON.stringify(res.user));
 
-      if(res.user.perfil == 1){
-        //admin
+      if(res.user.perfil == 1 || res.user.perfil == 5){
+        //admin / aliado
         this.router.navigate(['/adminTemp']);
       }else if(res.user.perfil == 2){
         //Administrador Equipo
-
         this.router.navigate(['/AdminEq']);
-        
 
       }else if(res.user.perfil == 3){
         //Delegado de Cancha
-
         this.router.navigate(['/DelegaCh']);
 
       }

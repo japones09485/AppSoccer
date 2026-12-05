@@ -63,12 +63,12 @@ export class ApiService {
 
 
   //Torneos
-  get_All_torneos(pagina?: number) {
-    return this.http.post(this.urlAPI + `Rest_api/get_All_torneos`, { pagina });
+  get_All_torneos(pagina?: number, idUsuario?: number, perfil?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/get_All_torneos`, { pagina, idUsuario, perfil });
   }
 
-  get_All_torneosFilt(nombre: string, estado: string) {
-    return this.http.post(this.urlAPI + `Rest_api/get_All_torneosFilt`, { nombre, estado });
+  get_All_torneosFilt(nombre: string, estado: string, idUsuario?: number, perfil?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/get_All_torneosFilt`, { nombre, estado, idUsuario, perfil });
   }
 
 
@@ -81,8 +81,8 @@ export class ApiService {
     return this.http.post(this.urlAPI + `Rest_api/add_torneo`, payload);
   }
 
-  deleteTorneo(idTorneo: number) {
-    return this.http.post(this.urlAPI + `Rest_api/deleteTorneo`, { idTorneo });
+  deleteTorneo(idTorneo: number, idUsuario?: number, perfil?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/deleteTorneo`, { idTorneo, idUsuario, perfil });
   }
 
   getById_Torneo(idTorneo: number) {
@@ -107,8 +107,8 @@ export class ApiService {
     return this.http.post(this.urlAPI + `Rest_api/get_All_equipos`, { pagina });
   }
 
-  get_All_EquiposFilt(nombre: string, email: string) {
-    return this.http.post(this.urlAPI + `Rest_api/get_All_EquiposFilt`, { nombre, email });
+  get_All_EquiposFilt(nombre: string, email: string, pagina?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/get_All_EquiposFilt`, { nombre, email, pagina });
   }
 
   get_All_equipos_torneoFilt(nombre: string, email: string,idT: any) {
@@ -143,9 +143,8 @@ export class ApiService {
     return this.http.post(this.urlAPI + `Rest_api/get_All_users`, { pagina });
   }
 
-  get_All_usersFilt(nombre: string, usuario: string, perfil: string) {
-
-    return this.http.post(this.urlAPI + `Rest_api/get_All_usersFilt`, { nombre, usuario, perfil });
+  get_All_usersFilt(nombre: string, usuario: string, perfil: string, pagina?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/get_All_usersFilt`, { nombre, usuario, perfil, pagina });
   }
 
   add_user(payload: any) {
@@ -214,8 +213,8 @@ export class ApiService {
     return this.http.post(this.urlAPI + `Rest_api/get_All_jugadores`, { pagina });
   }
 
-  get_All_jugadoresFilt(nombre: string, identificacion: string, correo: string) {
-    return this.http.post(this.urlAPI + `Rest_api/get_All_jugadoresFilt`, { nombre, identificacion, correo });
+  get_All_jugadoresFilt(nombre: string, identificacion: string, correo: string, pagina?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/get_All_jugadoresFilt`, { nombre, identificacion, correo, pagina });
   }
 
 
@@ -447,8 +446,8 @@ export class ApiService {
 
   }
 
-  CambiarEstadoT(nuevoEstado: number, IdTorneo: number) {
-    return this.http.post(this.urlAPI + `Rest_api/CambiarEstadoT`, { nuevoEstado, IdTorneo });
+  CambiarEstadoT(nuevoEstado: number, IdTorneo: number, idUsuario?: number, perfil?: number) {
+    return this.http.post(this.urlAPI + `Rest_api/CambiarEstadoT`, { nuevoEstado, IdTorneo, idUsuario, perfil });
   }
 
   TorneosEquipo(IdEquipo: number) {

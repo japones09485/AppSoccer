@@ -622,6 +622,30 @@ html.dark .it-cal-card:hover {
   box-shadow: 0 2px 16px rgba(16,185,129,.08);
 }
 
+/* Partido del equipo propio (Admin Club, perfil=2) */
+.it-cal-card--mi-equipo {
+  background: linear-gradient(135deg, #fef9c3 0%, #fefce8 100%);
+  border-left: 4px solid #f59e0b;
+  border-color: #fcd34d;
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.2);
+}
+.it-cal-card--mi-equipo:hover {
+  background: linear-gradient(135deg, #fef08a 0%, #fef9c3 100%);
+  border-color: #f59e0b;
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.3);
+}
+html.dark .it-cal-card--mi-equipo {
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 4px solid #f59e0b;
+  border-color: rgba(245, 158, 11, 0.4);
+  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.15);
+}
+html.dark .it-cal-card--mi-equipo:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: rgba(245, 158, 11, 0.6);
+  box-shadow: 0 3px 12px rgba(245, 158, 11, 0.25);
+}
+
 /* ============================================================
    GLASSMORPHISM CALENDAR — SECCIONES
    BASE = light mode  |  html.dark override = dark mode
